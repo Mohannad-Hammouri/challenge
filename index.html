@@ -12,7 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-<script>if(typeof Peer==="undefined")document.write('<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"><\/script>')</script>
+<script src="https://unpkg.com/mqtt@5.16.1/dist/mqtt.min.js"></script>
+<script>if(typeof Peer==="undefined")document.write('<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"><\/script>');if(typeof mqtt==="undefined")document.write('<script src="https://cdn.jsdelivr.net/npm/mqtt@5.16.1/dist/mqtt.min.js"><\/script>')</script>
 <style>
 :root{
   --ink:#1A1433; --bg:#2B2160; --floor:#3B2C7A; --deep:#1E1645; --night:#0E0A1F;
@@ -703,8 +704,19 @@ const MEM = { host: null, phones: {} };
 const PEER_OPT = (() => { const v = new URLSearchParams(location.search).get('peer'); if (!v) return { debug: 0 }; const [host, port] = v.split(':'); return { debug: 0, host, port: +port || 9000, path: '/', secure: false, config: { iceServers: [] } }; })();
 const memSend = (fn, ...args) => { const m = JSON.parse(JSON.stringify(args[args.length - 1])); setTimeout(() => fn && fn(...args.slice(0, -1), m), 0); };
 
+// Two ways to reach the big screen, used together:
+//  1. an MQTT relay (plain secure websocket to a public broker — works on any network, nothing to punch through)
+//  2. PeerJS (direct WebRTC — lower latency when it works)
+// The TV listens on every broker and on PeerJS; a phone uses whatever opens first and answers come back the same way.
+const QS = new URLSearchParams(location.search);
+const MQ_URLS = QS.get('mq') ? ['ws://' + QS.get('mq')] : ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+const NO_MQ = QS.has('nomq'), NO_PEER = QS.has('nopeer') || (QS.has('mq') && !QS.has('peer'));
+const MQ_T = (code) => 'tahadi-x7q2/' + code;
+const mqOpts = (tag) => ({ clientId: 'th' + tag + Math.random().toString(36).slice(2, 10), clean: true, keepalive: 15, connectTimeout: 9000, protocolVersion: 4 });
+const MQ_QOS = (m) => (m.t === 'ping' || m.t === 'pong' || m.t === 'prog' ? 0 : 1);
+
 class HostNet {
-  constructor(code, onMsg, onLeave) { this.code = code; this.onMsg = onMsg; this.onLeave = onLeave; this.conns = {}; }
+  constructor(code, onMsg, onLeave) { this.code = code; this.onMsg = onMsg; this.onLeave = onLeave; this.conns = {}; this.via = {}; this.mq = []; }
   start() {
     if (PREVIEW) { MEM.host = (from, m) => this.onMsg(from, m); return Promise.resolve(); }
     if (LOCAL) {
@@ -712,80 +724,134 @@ class HostNet {
       this.bc.onmessage = (e) => { const d = e.data; if (d.to === 'host') this.onMsg(d.from, d.m); };
       return Promise.resolve();
     }
+    const hasMq = typeof mqtt !== 'undefined' && !NO_MQ, hasPeer = typeof Peer !== 'undefined' && !NO_PEER;
+    if (!hasMq && !hasPeer) return Promise.reject('nopeer');
     return new Promise((res, rej) => {
-      if (typeof Peer === 'undefined') { rej('nopeer'); return; }
-      this.peer = new Peer(NET_PREFIX + this.code, PEER_OPT);
-      this.peer.on('open', () => res());
-      this.peer.on('error', (e) => { if (e.type === 'unavailable-id') rej('taken'); else console.warn('peer', e.type); });
-      this.peer.on('disconnected', () => { try { this.peer.reconnect(); } catch (e) {} });
-      this.peer.on('connection', (conn) => {
-        conn.on('data', (d) => {
-          if (d && d.t === 'join') { conn._pid = d.pid; this.conns[d.pid] = conn; }
-          if (conn._pid) this.onMsg(conn._pid, d);
-        });
-        conn.on('close', () => { if (conn._pid && this.conns[conn._pid] === conn) { delete this.conns[conn._pid]; this.onLeave(conn._pid); } });
-        conn.on('error', () => {});
+      this.ready = false; const ok = () => { if (!this.ready) { this.ready = true; res(); } };
+      this.fail = (why) => { if (!this.ready) rej(why); };
+      if (hasMq) MQ_URLS.forEach((u) => this.startMq(u, ok));
+      if (hasPeer) this.startPeer(ok, 0);
+      // nothing at all after a while → say so instead of hanging
+      setTimeout(() => { if (!this.ready) rej('offline'); }, 25000);
+    });
+  }
+  startMq(url, ok) {
+    let c; try { c = mqtt.connect(url, { ...mqOpts('h'), reconnectPeriod: 3000 }); } catch (e) { return; }
+    this.mq.push(c);
+    c.on('connect', () => { c.subscribe(MQ_T(this.code) + '/h', { qos: 1 }, (err) => { if (!err) ok(); }); });
+    c.on('message', (t, buf) => { let d; try { d = JSON.parse(String(buf)); } catch (e) { return; } if (!d || !d.from || !d.m) return; this.via[d.from] = c; this.onMsg(d.from, d.m); });
+    c.on('error', () => {});
+  }
+  startPeer(ok, tries) {
+    try { this.peer && this.peer.destroy(); } catch (e) {}
+    const peer = (this.peer = new Peer(NET_PREFIX + this.code, PEER_OPT));
+    peer.on('open', () => ok());
+    peer.on('error', (e) => {
+      if (e.type === 'unavailable-id') { if (!this.ready && !this.mq.length) this.fail('taken'); else if (tries < 6) setTimeout(() => { if (this.peer === peer) this.startPeer(ok, tries + 1); }, 4000); }
+      else console.warn('peer', e.type);
+    });
+    peer.on('disconnected', () => { setTimeout(() => { try { if (this.peer === peer && !peer.destroyed && peer.disconnected) peer.reconnect(); } catch (e) {} }, 1500); });
+    peer.on('connection', (conn) => {
+      conn.on('data', (d) => {
+        if (d && d.t === 'join') { conn._pid = d.pid; this.conns[d.pid] = conn; }
+        if (conn._pid) { this.via[conn._pid] = conn; this.onMsg(conn._pid, d); }
       });
+      conn.on('close', () => { if (conn._pid && this.conns[conn._pid] === conn) { delete this.conns[conn._pid]; if (this.via[conn._pid] === conn) { delete this.via[conn._pid]; this.onLeave(conn._pid); } } });
+      conn.on('error', () => {});
     });
   }
   send(pid, m) {
     if (PREVIEW) { memSend(MEM.phones[pid], m); return; }
     if (LOCAL) { this.bc.postMessage({ to: pid, from: 'host', m }); return; }
-    const c = this.conns[pid]; if (c && c.open) { try { c.send(m); } catch (e) {} }
+    const v = this.via[pid];
+    if (v && v.peer !== undefined && v.open) { try { v.send(m); return; } catch (e) {} }
+    const body = JSON.stringify(m), topic = MQ_T(this.code) + '/p/' + pid, qos = MQ_QOS(m);
+    if (v && v.connected && v.publish) { v.publish(topic, body, { qos }); return; }
+    // the phone's way in is gone for now: try every broker (it only listens on one)
+    this.mq.forEach((c) => { if (c.connected) c.publish(topic, body, { qos }); });
   }
 }
 
 class PhoneNet {
-  constructor(code, pid, onMsg, onStatus) { this.code = code; this.pid = pid; this.onMsg = onMsg; this.onStatus = onStatus; this.joinMsg = null; this.attempt = 0; }
+  constructor(code, pid, onMsg, onStatus) { this.code = code; this.pid = pid; this.onMsg = onMsg; this.onStatus = onStatus; this.joinMsg = null; this.attempt = 0; this.queue = []; this.mqIdx = 0; }
   start() {
     if (PREVIEW) { MEM.phones[this.pid] = (m) => this.onMsg(m); this.onStatus(true); return; }
     if (LOCAL) {
       this.bc = new BroadcastChannel(NET_PREFIX + this.code);
-      const lag = +(new URLSearchParams(location.search).get('lag') || 0); // test only: fake network delay
+      const lag = +(QS.get('lag') || 0); // test only: fake network delay
       this.bc.onmessage = (e) => { const d = e.data; if (d.to === this.pid || d.to === '*') { if (lag) { const at = Math.max(this._lagT || 0, performance.now() + lag * (0.6 + Math.random() * 0.8)); this._lagT = at; setTimeout(() => this.onMsg(d.m), at - performance.now()); } else this.onMsg(d.m); } };
       this.onStatus(true);
       return;
     }
-    if (typeof Peer === 'undefined') { this.onStatus(false); setTimeout(() => this.start(), 3000); return; }
+    const hasMq = typeof mqtt !== 'undefined' && !NO_MQ, hasPeer = typeof Peer !== 'undefined' && !NO_PEER;
+    if (!hasMq && !hasPeer) { this.onStatus(false); setTimeout(() => this.start(), 3000); return; }
+    if (hasMq && !this.mqc) this.startMq();
+    if (hasPeer) this.startPeer();
+  }
+  online() { return !!((this.conn && this.conn.open) || this.mqReady); }
+  status() { this.onStatus(this.online()); }
+  // a way in just opened: say hello again and send whatever waited
+  flush() { this.status(); if (this.joinMsg) this.raw(this.joinMsg); const q = this.queue; this.queue = []; q.forEach((m) => this.raw(m) || this.queue.push(m)); }
+  raw(m) {
+    if (this.conn && this.conn.open) { try { this.conn.send(m); return true; } catch (e) {} }
+    if (this.mqReady && this.mqc) { try { this.mqc.publish(MQ_T(this.code) + '/h', JSON.stringify({ from: this.pid, m }), { qos: MQ_QOS(m) }); return true; } catch (e) {} }
+    return false;
+  }
+  startMq() {
+    const i = this.mqIdx, url = MQ_URLS[i % MQ_URLS.length]; let opened = false, c;
+    try { c = mqtt.connect(url, { ...mqOpts('p'), reconnectPeriod: 0 }); } catch (e) { this.mqIdx++; setTimeout(() => this.startMq(), 1500); return; }
+    this.mqc = c;
+    const again = () => {
+      if (this.mqc !== c) return; this.mqc = null; this.mqReady = false; this.status();
+      try { c.end(true); } catch (e) {}
+      if (!opened) this.mqIdx = i + 1; // that broker didn't answer — try the next one
+      setTimeout(() => this.startMq(), opened ? 800 : 1200);
+    };
+    const to = setTimeout(() => { if (!opened) again(); }, 9000);
+    c.on('connect', () => { opened = true; clearTimeout(to); c.subscribe(MQ_T(this.code) + '/p/' + this.pid, { qos: 1 }, (err) => { if (err || this.mqc !== c) return; this.mqReady = true; this.flush(); }); });
+    c.on('message', (t, buf) => { if (this.mqc !== c) return; let d; try { d = JSON.parse(String(buf)); } catch (e) { return; } this.onMsg(d); });
+    c.on('close', again); c.on('error', again);
+  }
+  startPeer() {
     try { this.peer && this.peer.destroy(); } catch (e) {}
     this.peer = new Peer(undefined, PEER_OPT);
     this.peer.on('open', () => { if (!this.conn || !this.conn.open) { this.conn = null; this.connect(); } });
     this.peer.on('error', (e) => {
-      console.warn('peer', e.type); this.onStatus(false);
-      if (e.type === 'peer-unavailable') { this.attempt++; this.missing = (this.missing || 0) + 1; this.onMissing && this.onMissing(this.missing); setTimeout(() => this.connect(), 2500); }
-      else if (['network', 'server-error', 'socket-error', 'socket-closed', 'unavailable-id'].includes(e.type)) setTimeout(() => { if (!this.conn || !this.conn.open) this.start(); }, 3000);
+      console.warn('peer', e.type);
+      if (e.type === 'peer-unavailable') { this.attempt++; setTimeout(() => this.connect(), 4000); }
+      else if (['network', 'server-error', 'socket-error', 'socket-closed', 'unavailable-id'].includes(e.type)) setTimeout(() => { if (!this.conn || !this.conn.open) this.startPeer(); }, 5000);
     });
     this.peer.on('disconnected', () => { try { this.peer.reconnect(); } catch (e) {} });
   }
   connect() {
     if (this.conn && this.conn.open) return;
-    if (!this.peer || this.peer.destroyed) { this.start(); return; }
+    if (!this.peer || this.peer.destroyed) { this.startPeer(); return; }
     if (this.peer.disconnected) { try { this.peer.reconnect(); } catch (e) {} return; }
     if (!this.peer.open) return; // the peer's 'open' handler will dial
     const id = (this.attempt = (this.attempt || 0) + 1);
-    let c; try { c = this.peer.connect(NET_PREFIX + this.code, { reliable: true, serialization: 'json' }); } catch (e) { setTimeout(() => this.connect(), 2000); return; }
+    let c; try { c = this.peer.connect(NET_PREFIX + this.code, { reliable: true, serialization: 'json' }); } catch (e) { setTimeout(() => this.connect(), 3000); return; }
     this.conn = c;
-    const retry = () => { if (this.attempt !== id) return; this.attempt++; this.onStatus(false); setTimeout(() => this.connect(), 1200); };
-    setTimeout(() => { if (this.attempt === id && !c.open) { try { c.close(); } catch (e) {} retry(); } }, 12000);
-    c.on('open', () => { if (this.attempt !== id) return; this.missing = 0; this.onStatus(true); if (this.joinMsg) c.send(this.joinMsg); const q = this.queue || []; this.queue = []; q.forEach((m) => { try { c.send(m); } catch (e) {} }); });
+    const retry = () => { if (this.attempt !== id) return; this.attempt++; this.status(); setTimeout(() => this.connect(), 2000); };
+    setTimeout(() => { if (this.attempt === id && !c.open) { try { c.close(); } catch (e) {} retry(); } }, 15000);
+    c.on('open', () => { if (this.attempt !== id) return; this.flush(); });
     c.on('data', (d) => { if (this.conn === c) this.onMsg(d); });
     c.on('close', retry);
     c.on('error', retry);
   }
-  // the connection looks dead (no answer to pings) — drop it and dial again
+  // the link looks dead (no answer to pings) — drop it and dial again
   kick() {
     if (PREVIEW || LOCAL) return;
-    const c = this.conn; this.conn = null; this.attempt = (this.attempt || 0) + 1;
-    try { c && c.close(); } catch (e) {}
-    this.onStatus(false); this.connect();
+    if (this.conn && this.conn.open) { const c = this.conn; this.conn = null; this.attempt++; try { c.close(); } catch (e) {} this.connect(); }
+    else if (this.mqc) { const c = this.mqc; try { c.end(true); } catch (e) {} if (this.mqc === c) { this.mqc = null; this.mqReady = false; setTimeout(() => this.startMq(), 300); } }
+    this.status();
   }
   send(m) {
     if (m.t === 'join') this.joinMsg = m;
     if (PREVIEW) { memSend(MEM.host, this.pid, m); return; }
     if (LOCAL) { this.bc.postMessage({ to: 'host', from: this.pid, m }); return; }
-    if (this.conn && this.conn.open) { try { this.conn.send(m); return; } catch (e) {} }
+    if (this.raw(m)) return;
     // results and picks must not get lost while we reconnect
-    if (m.t === 'res' || m.t === 'rvpick') { this.queue = (this.queue || []).filter((x) => x.t !== m.t || (m.t === 'res' && x.gid !== m.gid)); this.queue.push(m); }
+    if (m.t === 'res' || m.t === 'rvpick') { this.queue = this.queue.filter((x) => x.t !== m.t || (m.t === 'res' && x.gid !== m.gid)); this.queue.push(m); }
   }
 }
 
@@ -3580,6 +3646,7 @@ const Host = {
       this.code = keep && tries < 4 ? keep : Array.from({ length: 4 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.floor(Math.random() * 23)]).join('');
       this.net = new HostNet(this.code, (pid, m) => this.onMsg(pid, m), (pid) => this.onLeave(pid));
       try { await this.net.start(); try { if (!PREVIEW && !LOCAL) sessionStorage.setItem('tahadi-host-code', this.code); } catch (er) {} break; } catch (e) {
+        if (e === 'offline') { TV.show(`<div style="padding:80px;font-size:34px">ما قدرنا نوصل لسيرفر الاتصال — تأكد إنك متصل بالإنترنت وحدّث الصفحة.</div>`); return; }
         if (e === 'nopeer') { TV.show(`<div style="padding:80px;font-size:34px">ما قدرنا نحمّل مكتبة الاتصال — تأكد إنك متصل بالإنترنت وحدّث الصفحة.</div>`); return; }
       }
     }
@@ -3622,7 +3689,9 @@ const Host = {
     if (!m || !m.t) return;
     this.seen[pid] = performance.now();
     if (m.t === 'join') return this.onJoin(pid, m);
-    const p = this.players[pid]; if (!p) return;
+    const p = this.players[pid];
+    // a phone we don't know is talking to us (the TV was reloaded): ask it to introduce itself
+    if (!p) { if (m.t === 'ping') this.net.send(pid, { t: 'who' }); return; }
     if (m.t === 'ping') { this.net.send(pid, { t: 'pong', c: m.c, h: performance.now() }); if (!p.online) { p.online = true; if (this.phase === 'lobby') this.renderRoster(); else this.resync(pid); } return; }
     if (m.t === 'res' && this.cur && this.cur.gid === m.gid && !this.cur.results[pid]) {
       this.cur.results[pid] = m;
@@ -4148,7 +4217,6 @@ const PhoneProto = {
       if (LOCAL) sessionStorage.setItem(key, this.pid); else localStorage.setItem(key, this.pid);
     }
     this.net = new PhoneNet(this.code, this.pid, (m) => this.onMsg(m), (on) => this.q('.net-off').classList.toggle('hidden', !!on));
-    this.net.onMissing = (n) => { if (n >= 2 && !this.joined) this.lostRoom(); };
     this.net.start();
     // came back after a reload in the same tab? join again straight away
     const again = PREVIEW ? null : sessionStorage.getItem('tahadi-in-' + this.code);
@@ -4263,7 +4331,11 @@ const PhoneProto = {
     if (!PREVIEW) sessionStorage.setItem('tahadi-in-' + this.code, JSON.stringify({ name, acc: this.acc }));
     this.net.send({ t: 'join', pid: this.pid, name, acc: this.acc });
     this.body().innerHTML = '<div class="ph-msg jwait"><div class="big">عم ندخل...</div><div class="slow" style="display:none;margin-top:14px;font-size:18px;font-weight:700;line-height:1.5">لسا عم نحاول نوصل للشاشة...<br>تأكد إن الشاشة فاتحة على نفس الكود <b>' + esc(this.code) + '</b><br><button class="pbtn rj" style="margin-top:12px;height:56px;font-size:22px;background:#1A1433">حاول مرة ثانية</button></div></div>';
-    clearTimeout(this.slowT);
+    clearTimeout(this.slowT); clearInterval(this.joinIv); clearTimeout(this.lostT);
+    // keep knocking until the big screen answers (it may still be starting, or a message got lost)
+    this.joinIv = setInterval(() => { if (this.joined) { clearInterval(this.joinIv); return; } this.net.send({ t: 'join', pid: this.pid, name, acc: this.acc }); }, 4000);
+    // we are online but nobody answers on this code → the room is gone
+    this.lostT = setTimeout(() => { if (this.joined) return; if (this.net.online && this.net.online()) this.lostRoom(); else this.lostT = setTimeout(() => { if (!this.joined) this.lostRoom(); }, 14000); }, 16000);
     this.slowT = setTimeout(() => { const s = this.q('.jwait .slow'); if (s && !this.joined) { s.style.display = ''; this.q('.rj').onclick = () => location.reload(); } }, 9000);
   },
   // the room code leads nowhere (the big screen was closed or reloaded with a new code)
@@ -4277,7 +4349,8 @@ const PhoneProto = {
   onMsg(m) {
     switch (m.t) {
       case 'pong': this.onPong(m); break;
-      case 'welcome': clearTimeout(this.slowT); this.me = m.you; this.total = m.you.total || 0; this.setBg(this.me.color); this.head(); if (!this.joined) { this.joined = true; this.lastPong = performance.now(); } this.burst(); break;
+      case 'who': if (this.net.joinMsg) this.net.send(this.net.joinMsg); break;
+      case 'welcome': clearTimeout(this.slowT); clearTimeout(this.lostT); clearInterval(this.joinIv); this.me = m.you; this.total = m.you.total || 0; this.setBg(this.me.color); this.head(); if (!this.joined) { this.joined = true; this.lastPong = performance.now(); } this.burst(); break;
       case 'wait': if (m.reset) { this.titles = []; this.lastPlace = null; } this.msg(m.big, m.text); break;
       case 'intro': this.introScreen(m); break;
       case 'practice': this.startGame(m, true); break;
