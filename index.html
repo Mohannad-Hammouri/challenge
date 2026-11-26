@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>if(typeof Peer==="undefined")document.write('<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"><\/script>')</script>
 <style>
 :root{
   --ink:#1A1433; --bg:#2B2160; --floor:#3B2C7A; --deep:#1E1645; --night:#0E0A1F;
@@ -577,6 +578,20 @@ body.pv-mode{background:#0E0A1F}
 .chk{stroke-dasharray:960;stroke-dashoffset:960;animation:chalk 3s ease-in-out infinite}
 @keyframes chalk{0%{stroke-dashoffset:960}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-960}}
 
+/* join screen: everything fits on any phone height, no scrolling */
+.jwrap{height:100%;container-type:size}
+.jscr{height:100%;display:flex;flex-direction:column;gap:clamp(6px,1.6vh,12px);gap:clamp(6px,1.6cqh,12px);overflow:hidden}
+.jscr .plogo{font-size:clamp(34px,7.5vh,56px);font-size:clamp(34px,7.5cqh,56px);flex:none}
+.jscr .room{flex:none}
+.jscr .jpv{flex:1 1 0;min-height:44px;display:flex;justify-content:center;align-items:center}
+.jscr .jpv svg{height:100%;width:auto;max-height:170px}
+.jscr .field{flex:none;font-size:clamp(20px,3.6vh,26px);font-size:clamp(20px,3.6cqh,26px);padding:clamp(4px,1.2vh,10px) 16px;padding:clamp(4px,1.2cqh,10px) 16px}
+.jscr .jlab{font-size:clamp(15px,2.4vh,18px);font-size:clamp(15px,2.4cqh,18px);font-weight:800;flex:none}
+.jscr .accs{flex:none;gap:clamp(5px,1.1vh,8px);gap:clamp(5px,1.1cqh,8px)}
+.jscr .acc{font-size:clamp(12px,1.9vh,14px);font-size:clamp(12px,1.9cqh,14px)}
+.jscr .acc svg{height:clamp(28px,6.2vh,44px);height:clamp(28px,6.2cqh,44px);width:auto}
+.jscr .go{flex:none;height:clamp(52px,9.5vh,76px);height:clamp(52px,9.5cqh,76px);font-size:clamp(24px,4.4vh,32px);font-size:clamp(24px,4.4cqh,32px);background:#1A1433}
+
 </style>
 </head>
 <body>
@@ -684,6 +699,8 @@ const LOCAL = new URLSearchParams(location.search).has('local');
 // Preview: TV + simulated phones on the same page, talking through memory.
 const PREVIEW = typeof FORCE_PREVIEW !== 'undefined' || new URLSearchParams(location.search).has('preview');
 const MEM = { host: null, phones: {} };
+// test only: ?peer=host:port points PeerJS at a local signaling server
+const PEER_OPT = (() => { const v = new URLSearchParams(location.search).get('peer'); if (!v) return { debug: 0 }; const [host, port] = v.split(':'); return { debug: 0, host, port: +port || 9000, path: '/', secure: false, config: { iceServers: [] } }; })();
 const memSend = (fn, ...args) => { const m = JSON.parse(JSON.stringify(args[args.length - 1])); setTimeout(() => fn && fn(...args.slice(0, -1), m), 0); };
 
 class HostNet {
@@ -697,7 +714,7 @@ class HostNet {
     }
     return new Promise((res, rej) => {
       if (typeof Peer === 'undefined') { rej('nopeer'); return; }
-      this.peer = new Peer(NET_PREFIX + this.code, { debug: 0 });
+      this.peer = new Peer(NET_PREFIX + this.code, PEER_OPT);
       this.peer.on('open', () => res());
       this.peer.on('error', (e) => { if (e.type === 'unavailable-id') rej('taken'); else console.warn('peer', e.type); });
       this.peer.on('disconnected', () => { try { this.peer.reconnect(); } catch (e) {} });
@@ -731,11 +748,11 @@ class PhoneNet {
     }
     if (typeof Peer === 'undefined') { this.onStatus(false); setTimeout(() => this.start(), 3000); return; }
     try { this.peer && this.peer.destroy(); } catch (e) {}
-    this.peer = new Peer(undefined, { debug: 0 });
+    this.peer = new Peer(undefined, PEER_OPT);
     this.peer.on('open', () => { if (!this.conn || !this.conn.open) { this.conn = null; this.connect(); } });
     this.peer.on('error', (e) => {
       console.warn('peer', e.type); this.onStatus(false);
-      if (e.type === 'peer-unavailable') { this.attempt++; setTimeout(() => this.connect(), 2500); }
+      if (e.type === 'peer-unavailable') { this.attempt++; this.missing = (this.missing || 0) + 1; this.onMissing && this.onMissing(this.missing); setTimeout(() => this.connect(), 2500); }
       else if (['network', 'server-error', 'socket-error', 'socket-closed', 'unavailable-id'].includes(e.type)) setTimeout(() => { if (!this.conn || !this.conn.open) this.start(); }, 3000);
     });
     this.peer.on('disconnected', () => { try { this.peer.reconnect(); } catch (e) {} });
@@ -749,8 +766,8 @@ class PhoneNet {
     let c; try { c = this.peer.connect(NET_PREFIX + this.code, { reliable: true, serialization: 'json' }); } catch (e) { setTimeout(() => this.connect(), 2000); return; }
     this.conn = c;
     const retry = () => { if (this.attempt !== id) return; this.attempt++; this.onStatus(false); setTimeout(() => this.connect(), 1200); };
-    setTimeout(() => { if (this.attempt === id && !c.open) { try { c.close(); } catch (e) {} retry(); } }, 8000);
-    c.on('open', () => { if (this.attempt !== id) return; this.onStatus(true); if (this.joinMsg) c.send(this.joinMsg); const q = this.queue || []; this.queue = []; q.forEach((m) => { try { c.send(m); } catch (e) {} }); });
+    setTimeout(() => { if (this.attempt === id && !c.open) { try { c.close(); } catch (e) {} retry(); } }, 12000);
+    c.on('open', () => { if (this.attempt !== id) return; this.missing = 0; this.onStatus(true); if (this.joinMsg) c.send(this.joinMsg); const q = this.queue || []; this.queue = []; q.forEach((m) => { try { c.send(m); } catch (e) {} }); });
     c.on('data', (d) => { if (this.conn === c) this.onMsg(d); });
     c.on('close', retry);
     c.on('error', retry);
@@ -3556,10 +3573,13 @@ const Host = {
     lock(); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') lock(); });
     // refreshing the big screen mid-night would end the game for everyone
     addEventListener('beforeunload', (e) => { if (this.phase === 'night' && !PREVIEW && !LOCAL) { e.preventDefault(); e.returnValue = ''; } });
-    for (let tries = 0; tries < 6; tries++) {
-      this.code = Array.from({ length: 4 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.floor(Math.random() * 23)]).join('');
+    let keep = ''; try { keep = !PREVIEW && !LOCAL ? sessionStorage.getItem('tahadi-host-code') || '' : ''; } catch (e) {}
+    for (let tries = 0; tries < 9; tries++) {
+      // after a reload the old code can still be held by the server for a few seconds — wait for it before giving up on it
+      if (keep && tries > 0 && tries < 4) await sleep(2500);
+      this.code = keep && tries < 4 ? keep : Array.from({ length: 4 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.floor(Math.random() * 23)]).join('');
       this.net = new HostNet(this.code, (pid, m) => this.onMsg(pid, m), (pid) => this.onLeave(pid));
-      try { await this.net.start(); break; } catch (e) {
+      try { await this.net.start(); try { if (!PREVIEW && !LOCAL) sessionStorage.setItem('tahadi-host-code', this.code); } catch (er) {} break; } catch (e) {
         if (e === 'nopeer') { TV.show(`<div style="padding:80px;font-size:34px">ما قدرنا نحمّل مكتبة الاتصال — تأكد إنك متصل بالإنترنت وحدّث الصفحة.</div>`); return; }
       }
     }
@@ -4128,6 +4148,7 @@ const PhoneProto = {
       if (LOCAL) sessionStorage.setItem(key, this.pid); else localStorage.setItem(key, this.pid);
     }
     this.net = new PhoneNet(this.code, this.pid, (m) => this.onMsg(m), (on) => this.q('.net-off').classList.toggle('hidden', !!on));
+    this.net.onMissing = (n) => { if (n >= 2 && !this.joined) this.lostRoom(); };
     this.net.start();
     // came back after a reload in the same tab? join again straight away
     const again = PREVIEW ? null : sessionStorage.getItem('tahadi-in-' + this.code);
@@ -4219,13 +4240,13 @@ const PhoneProto = {
   joinScreen() {
     const saved = PREVIEW ? '' : localStorage.getItem('tahadi-name') || '';
     this.acc = localStorage.getItem('tahadi-acc') || 'none';
-    this.body().innerHTML = `<div style="display:flex;flex-direction:column;gap:12px;height:100%;overflow:auto;padding-bottom:8px">
+    this.body().innerHTML = `<div class="jwrap"><div class="jscr">
       <div class="plogo">التحدّي</div><div class="room">${esc(this.code)}</div>
-      <div class="jpv" style="display:flex;justify-content:center"></div>
+      <div class="jpv"></div>
       <input class="field nm" maxlength="12" placeholder="اسمك" value="${esc(saved)}" autocomplete="off">
-      <div style="font-size:18px;font-weight:800">اختار إكسسوار</div>
+      <div class="jlab">اختار إكسسوار</div>
       <div class="accs">${ACCS.map((a) => `<button class="acc ${a.id === this.acc ? 'sel' : ''}" data-a="${a.id}">${bean('#FFF6E5', a.id, 'normal', 44)}${a.n}</button>`).join('')}</div>
-      <button class="pbtn go" style="height:76px;font-size:32px;margin-top:auto;background:#1A1433">ادخل</button></div>`;
+      <button class="pbtn go">ادخل</button></div></div>`;
     const pv = this.q('.jpv'), inp = $('.nm', this.body());
     const prev = () => (pv.innerHTML = bean('#FFF6E5', this.acc, 'happy', 110));
     prev();
@@ -4241,13 +4262,22 @@ const PhoneProto = {
   join(name) {
     if (!PREVIEW) sessionStorage.setItem('tahadi-in-' + this.code, JSON.stringify({ name, acc: this.acc }));
     this.net.send({ t: 'join', pid: this.pid, name, acc: this.acc });
-    this.body().innerHTML = '<div class="ph-msg"><div class="big">عم ندخل...</div></div>';
+    this.body().innerHTML = '<div class="ph-msg jwait"><div class="big">عم ندخل...</div><div class="slow" style="display:none;margin-top:14px;font-size:18px;font-weight:700;line-height:1.5">لسا عم نحاول نوصل للشاشة...<br>تأكد إن الشاشة فاتحة على نفس الكود <b>' + esc(this.code) + '</b><br><button class="pbtn rj" style="margin-top:12px;height:56px;font-size:22px;background:#1A1433">حاول مرة ثانية</button></div></div>';
+    clearTimeout(this.slowT);
+    this.slowT = setTimeout(() => { const s = this.q('.jwait .slow'); if (s && !this.joined) { s.style.display = ''; this.q('.rj').onclick = () => location.reload(); } }, 9000);
+  },
+  // the room code leads nowhere (the big screen was closed or reloaded with a new code)
+  lostRoom() {
+    if (this.joined || this.q('.lost')) return;
+    this.body().innerHTML = `<div class="ph-msg lost" style="display:flex;flex-direction:column;gap:12px;align-items:stretch"><div class="big">ما لقينا الغرفة ${esc(this.code)}</div><div style="font-size:18px;font-weight:700;line-height:1.5">يمكن الشاشة انسكّرت أو تحدّثت وصار إلها كود جديد. اكتب الكود اللي عالشاشة:</div><input class="field rc" maxlength="4" placeholder="الكود" style="text-align:center;letter-spacing:6px;font-size:30px;direction:ltr;text-transform:uppercase" autocomplete="off"><button class="pbtn gc" style="height:64px;font-size:26px;background:#1A1433">ادخل</button></div>`;
+    const go = () => { const c = this.q('.rc').value.trim().toUpperCase(); if (c.length !== 4) return; try { sessionStorage.removeItem('tahadi-in-' + this.code); } catch (e) {} location.href = `${location.pathname}?room=${c}${location.search.includes('peer=') ? '&' + location.search.match(/peer=[^&]+/)[0] : ''}`; };
+    this.q('.gc').onclick = go; this.q('.rc').onkeydown = (e) => { if (e.key === 'Enter') go(); };
   },
 
   onMsg(m) {
     switch (m.t) {
       case 'pong': this.onPong(m); break;
-      case 'welcome': this.me = m.you; this.total = m.you.total || 0; this.setBg(this.me.color); this.head(); if (!this.joined) { this.joined = true; this.lastPong = performance.now(); } this.burst(); break;
+      case 'welcome': clearTimeout(this.slowT); this.me = m.you; this.total = m.you.total || 0; this.setBg(this.me.color); this.head(); if (!this.joined) { this.joined = true; this.lastPong = performance.now(); } this.burst(); break;
       case 'wait': if (m.reset) { this.titles = []; this.lastPlace = null; } this.msg(m.big, m.text); break;
       case 'intro': this.introScreen(m); break;
       case 'practice': this.startGame(m, true); break;
