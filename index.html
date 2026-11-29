@@ -661,6 +661,33 @@ body.pv-mode{background:#0E0A1F}
 .sgrid .si{aspect-ratio:auto;min-height:0;min-width:0;overflow:hidden}
 .sgrid .si svg{height:88%;width:auto}
 
+.eb .crumb{position:absolute;right:0;top:12px;bottom:12px;z-index:3;background:repeating-linear-gradient(135deg,#1A1433 0 14px,#2B2150 14px 28px);border-left:6px dashed #FF9F1C;transition:width 1s cubic-bezier(.5,0,.5,1);border-radius:0 14px 14px 0;opacity:.92}
+.eb .nextl{position:absolute;top:0;bottom:0;width:6px;background:repeating-linear-gradient(#FF5A5F 0 10px,transparent 10px 18px);z-index:4}
+.eb .nextl span{position:absolute;top:-30px;right:-60px;white-space:nowrap;background:#FF5A5F;color:#fff;font-weight:800;font-size:17px;padding:2px 10px;border-radius:999px}
+.stn.crum{opacity:.45;filter:grayscale(.6)}
+
+.rdy{display:flex;flex-direction:column;gap:10px;max-width:640px}
+.rdy .rdt{font-size:22px;font-weight:800}
+.rdc{display:flex;flex-wrap:wrap;gap:8px}
+.rdc .rp{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.55);border:3px solid var(--ink);border-radius:999px;padding:2px 12px 2px 6px;font-size:19px;font-weight:800;opacity:.6}
+.rdc .rp.on{background:#3DDC84;opacity:1}
+.rdybtn{order:5;margin-inline-start:auto;font:inherit;font-size:20px;font-weight:800;padding:8px 18px;border-radius:999px;border:3px solid #1A1433;background:#3DDC84;color:#1A1433;box-shadow:0 4px 0 #1A1433;animation:rdyb 1.4s ease-in-out infinite;white-space:nowrap}
+.rdybtn.done{background:#fff;font-size:15px;padding:6px 12px;animation:none;box-shadow:none}
+.ph-head:has(.rdybtn) .tot{display:none}
+@keyframes rdyb{50%{transform:scale(1.07)}}
+
+.seg.im{padding:3px 4px 3px 12px}.seg.im span{font-size:16px;white-space:nowrap}.seg.im button{width:auto;height:34px;border-radius:999px;padding:0 12px;font-size:16px;white-space:nowrap}
+/* boards on the phone must match the TV: left is left */
+.tgrid,.sgrid{direction:ltr}
+.lb-opt{display:flex;justify-content:flex-start;margin-top:-4px}
+
+.slot.on{position:relative;cursor:pointer}
+.slot .crownb{position:absolute;top:-16px;right:-8px;font-size:34px;filter:drop-shadow(0 3px 0 #1A1433);z-index:3}
+.smenu{position:absolute;top:8px;left:8px;right:8px;z-index:20;display:flex;flex-direction:column;gap:6px;animation:pop .2s}
+.smenu button{font:inherit;font-size:17px;font-weight:800;border:3px solid var(--ink);border-radius:14px;padding:8px 4px;background:#FFD23F;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.smenu .mr{background:#FF5A5F;color:#fff}
+.gobtn{font:inherit;font-size:30px;font-weight:800;padding:10px 34px;border-radius:999px;border:5px solid var(--ink);background:#3DDC84;color:var(--ink);box-shadow:0 7px 0 var(--ink);cursor:pointer;animation:rdyb 1.4s ease-in-out infinite}
+
 </style>
 </head>
 <body>
@@ -3328,7 +3355,7 @@ function tfItems(r) {
 const G_TF = {
   id: 'tf', name: 'صح ولا غلط', cat: 'ألغاز وعقل', dur: 30, mode: 'score',
   line: 'معادلة ورا معادلة: صح ولا غلط؟ كل جواب صح نقطة — والغلط بينقّص نقطة وبيوقّفك ثانية. وبتصعب كل شوي',
-  demo() { return card(`<div style="display:flex;flex-direction:column;align-items:center;gap:20px"><div class="chalkb" style="font-size:84px;padding:20px 50px;direction:ltr">7 × 8 = 54</div><div style="display:flex;gap:20px"><div class="pill" style="background:#3DDC84;font-size:34px;padding:12px 34px">صح ✓</div><div class="pill" style="background:#FF5A5F;color:#fff;font-size:34px;padding:12px 34px;outline:6px solid #fff">غلط ✗</div></div></div>`); },
+  demo() { return card(`<div style="display:flex;flex-direction:column;align-items:center;gap:20px"><div class="chalkb" style="font-size:72px;padding:20px 44px;direction:ltr;white-space:nowrap">7 × 8 = 54</div><div style="display:flex;gap:20px"><div class="pill" style="background:#3DDC84;font-size:34px;padding:12px 34px">صح ✓</div><div class="pill" style="background:#FF5A5F;color:#fff;font-size:34px;padding:12px 34px;outline:6px solid #fff">غلط ✗</div></div></div>`); },
   setup(r) { return { items: tfItems(r) }; },
   phone(el, data, api) {
     const items = api.practice ? tfItems(mulberry(321)) : data.items;
@@ -4069,10 +4096,12 @@ const R_CHAIRS = {
 // who walked further wins (a night that starts with two plays 5 rounds where the greedy one just slips).
 const R_EDGE = {
   id: 'edge', name: 'الحافة', maxRounds: 10,
-  line: 'كل جولة اختار قديش تمشي (1 لـ5) — كل خطوة بتحسبلك، بس اللي بيختار أكبر رقم بيوقع! لما يضلوا اثنين بتخلص، واللي مشي أكثر بيفوز',
+  line: 'كل جولة اختار قديش تمشي (1 لـ5) — بس اللي بيختار أكبر رقم بيوقع! والأرض وراكم عم تنهار وبتسرع كل جولة: اللي بيضل ورا بيوقع. لما يضلوا اثنين بتخلص، واللي مشي أكثر بيفوز',
   demo() { return `<div style="position:relative;width:440px;height:300px"><div style="position:absolute;left:0;bottom:0;width:120px;height:200px;background:#1E1645;border-radius:0 0 0 20px"></div><div style="position:absolute;left:120px;right:0;bottom:0;height:200px;background:#B5835A;border:6px solid var(--ink);border-radius:0 20px 20px 0"></div>
     <div style="position:absolute;left:140px;bottom:200px">${bean('#3DDC84', 'cap', 'shocked', 70)}</div><div style="position:absolute;left:300px;bottom:200px">${bean('#FFD23F', 'bow', 'happy', 70)}</div><div style="position:absolute;left:40px;bottom:40px;transform:rotate(40deg)">${bean('#FF5A5F', 'none', 'dead', 60)}</div></div>`; },
-  reset(players) { this.steps = {}; players.forEach((p) => (this.steps[p.pid] = 0)); this.n0 = players.length; this.rounds = 0; },
+  reset(players) { this.steps = {}; players.forEach((p) => (this.steps[p.pid] = 0)); this.n0 = players.length; this.rounds = 0; this.line = 0; },
+  // where the crumbling ground reaches after round r — speeds up, so playing it safe with 1s stops working fast
+  crumble(r) { return [0, 1, 3, 5, 8, 11, 15, 19, 24, 29, 35, 41, 48][Math.min(r, 12)]; },
   duel() { return (this.n0 || 3) <= 2; },
   over(aliveN) { return this.duel() ? this.rounds >= 5 : aliveN <= 2; },
   score(pid) { return this.steps[pid] || 0; },
@@ -4080,31 +4109,33 @@ const R_EDGE = {
   params(n) {
     this.rounds++;
     const mine = {}; Object.keys(this.steps).forEach((k) => (mine[k] = this.steps[k]));
-    return { max: 5, duel: this.duel(), round: this.rounds, steps: mine, left: n };
+    return { max: 5, duel: this.duel(), round: this.rounds, steps: mine, left: n, line: this.line, need: this.duel() ? 0 : this.crumble(this.rounds) };
   },
   forPlayer(prm, pid) { const best = Math.max(0, ...Object.values(prm.steps)); return { ...prm, mine: prm.steps[pid] || 0, best }; },
   complete: (k) => k.s >= 1,
   phone(el, prm, api) {
     let s = 0;
     const lead = prm.mine >= prm.best && prm.best > 0;
-    const rule = prm.duel ? `جولة ${prm.round} من 5 — الأكبر بيتزحلق وما بيمشي` : `اللي بيختار أكبر رقم بيوقع · ضايل ${prm.left}`;
+    const minS = prm.duel ? 0 : Math.max(0, prm.need - prm.mine);
+    const rule = prm.duel ? `جولة ${prm.round} من 5 — الأكبر بيتزحلق وما بيمشي` : `اللي بيختار أكبر رقم بيوقع · ضايل ${prm.left}<br><b style="color:#FF5A5F">${minS > 5 ? 'الأرض رح توصلك! 😱' : minS > 0 ? `الأرض بتنهار — لازم تمشي ${minS} على الأقل!` : 'الأرض بعيدة عنك هالجولة'}</b>`;
     el.innerHTML = `<div class="ph-card hud" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>مشيت: <b style="font-size:24px">${prm.mine}</b></span><span style="font-size:15px">${lead ? 'إنت بالمقدّمة!' : `الأول: ${prm.best}`}</span></div>
       <div class="edgeq"><span class="hd">قديش بدك تمشي؟</span><small>${rule}</small></div>
-      <div class="stones">${[1, 2, 3, 4, 5].map((k) => `<button class="pbtn stn" data-k="${k}" style="--h:${30 + k * 14}%;--c:${['#3DDC84', '#B5E61D', '#FFD23F', '#FF9F1C', '#FF5A5F'][k - 1]}"><b>${k}</b><small>${k === 1 ? 'خطوة' : 'خطوات'}</small></button>`).join('')}</div>`;
+      <div class="stones">${[1, 2, 3, 4, 5].map((k) => `<button class="pbtn stn ${k < minS ? 'crum' : ''}" data-k="${k}" style="--h:${30 + k * 14}%;--c:${['#3DDC84', '#B5E61D', '#FFD23F', '#FF9F1C', '#FF5A5F'][k - 1]}"><b>${k}</b><small>${k === 1 ? 'خطوة' : 'خطوات'}</small></button>`).join('')}</div>`;
     const bs = $$('.stn', el), hd = $('.hd', el);
     bs.forEach((b) => b.addEventListener('click', () => { s = +b.dataset.k; bs.forEach((x) => x.classList.toggle('on', +x.dataset.k === s)); hd.textContent = `${s} ✓ — بتقدر تغيّر`; api.pick({ s }); }));
   },
   fallback() { return { s: 1 }; },
   bot(prm, prev, r) { return { s: pick([1, 2, 2, 3, 3, 3, 4, 4, 5], r) }; },
+  botFor(prm, prev, r, pid) { const need = prm.duel ? 0 : prm.need - (prm.steps[pid] || 0); const lo = clamp(need, 1, 5); return { s: clamp(lo + pick([0, 0, 1, 1, 2], r), 1, 5) }; },
   board(el, prm, alive) {
     const n = alive.length, lh = Math.min(64, Math.floor(540 / n));
     this.lh = lh;
     el.innerHTML = `<div style="display:flex;flex-direction:column;gap:12px;align-items:center"><div class="pill" style="font-size:20px;background:${prm.duel ? '#FFD23F' : '#FF5A5F'};color:${prm.duel ? 'var(--ink)' : '#fff'}">${prm.duel ? `جولة ${prm.round} من 5 — اللي بيمشي أكثر بيفوز` : 'لما يضلوا اثنين بتخلص — واللي مشي أكثر بيفوز'}</div>
-      <div class="eb" style="position:relative;width:780px;height:${n * lh + 40}px">
+      <div class="eb" style="position:relative;width:780px;height:${n * lh + 40}px">${prm.duel ? '' : `<div class="crumb" style="width:${this.x({ steps: prm.line })}px"></div><div class="nextl" style="right:${this.x({ steps: prm.need }) - 3}px"><span>هون رح توصل</span></div>`}
       <div style="position:absolute;left:0;top:0;bottom:0;width:90px;background:repeating-linear-gradient(0deg,#0E0A1F 0 12px,#1E1645 12px 24px);border-right:6px dashed #FF5A5F"></div>
       ${alive.map((p, i) => `<div class="ln" data-pid="${p.pid}" style="position:absolute;left:96px;right:0;top:${i * lh + 20}px;height:${lh - 6}px;background:linear-gradient(#C99A6B,#B5835A);border:4px solid var(--ink);border-radius:0 14px 14px 0"><div class="bn" style="position:absolute;bottom:2px;transition:right 1s cubic-bezier(.3,.6,.3,1),transform .8s;right:${this.x(p.pid)}px">${pBean(p, lh * 0.62)}</div><div class="ch" style="position:absolute;top:50%;transform:translateY(-50%);right:6px;font-weight:800;font-size:${Math.min(20, lh * 0.38)}px;color:var(--ink)">${this.steps[p.pid] || 0}</div></div>`).join('')}</div></div>`;
   },
-  x(pid) { return 40 + Math.min(560, (this.steps[pid] || 0) * 18); },
+  x(pid) { const n = typeof pid === 'object' ? pid.steps : this.steps[pid] || 0; return 40 + Math.min(560, n * 14); },
   async resolve(el, prm, picks, alive, fx) {
     const vals = alive.map((p) => picks[p.pid].s), top = Math.max(...vals), same = vals.every((v) => v === vals[0]);
     const order = alive.slice().sort((a, b) => picks[a.pid].s - picks[b.pid].s);
@@ -4114,12 +4145,12 @@ const R_EDGE = {
       AU.play('tick'); await sleep(380);
     }
     await sleep(600);
-    // everybody picked the same: nobody moves, nobody falls
-    if (same && alive.length > 1) { fx.banner('كلكم نفس الرقم — ولا حدا تحرّك!', 1800); AU.play('puff'); await sleep(2000); return { dead: [], kills: {} }; }
-    const dead = [], slip = [];
+    // everybody picked the same: nobody is the greedy one — all of you walk
+    if (same && alive.length > 1) { fx.banner('كلكم نفس الرقم — كلكم بتمشوا', 1500); await sleep(1500); }
+    const dead = [], slip = [], snap = { ...this.steps };
     for (const p of order) {
       const s = picks[p.pid].s, ln = el.querySelector(`.ln[data-pid="${p.pid}"]`), bn = $('.bn', ln);
-      if (s === top) {
+      if (s === top && !same) {
         if (prm.duel) { slip.push(p.pid); bn.innerHTML = pBean(p, this.lh * 0.62, 'shocked'); bn.style.transform = 'rotate(-14deg)'; }
         else { dead.push(p.pid); bn.style.right = 'calc(100% + 20px)'; bn.innerHTML = pBean(p, this.lh * 0.62, 'shocked'); }
       } else { this.steps[p.pid] = (this.steps[p.pid] || 0) + s; bn.style.right = this.x(p.pid) + 'px'; $('.ch', ln).textContent = this.steps[p.pid]; }
@@ -4128,6 +4159,17 @@ const R_EDGE = {
     if (slip.length) { fx.banner('طمع — تزحلق وما مشي!', 1500); AU.play('bad'); await sleep(1600); }
     for (const pid of dead) { const bn = el.querySelector(`.ln[data-pid="${pid}"] .bn`); bn.style.transform = 'translateY(260px) rotate(120deg)'; bn.innerHTML = pBean(alive.find((p) => p.pid === pid), this.lh * 0.62, 'dead'); }
     if (dead.length) { AU.play('bad'); await sleep(900); }
+    // the ground behind crumbles: anyone it catches falls
+    if (!prm.duel) {
+      this.line = prm.need; const cr = $('.crumb', el); if (cr) cr.style.width = this.x({ steps: prm.need }) + 'px';
+      AU.play('crash'); await sleep(900);
+      const caught = alive.filter((p) => !dead.includes(p.pid) && (this.steps[p.pid] || 0) < prm.need);
+      if (caught.length) { fx.banner('انهارت الأرض تحتهم!', 1500); fx.boom(); }
+      for (const p of caught) { dead.push(p.pid); const bn = el.querySelector(`.ln[data-pid="${p.pid}"] .bn`); bn.style.transform = 'translateY(260px) rotate(-120deg)'; bn.innerHTML = pBean(p, this.lh * 0.62, 'dead'); }
+      if (caught.length) await sleep(1200);
+    }
+    // everybody fell: the host replays the round, so put things back the way they were
+    if (dead.length >= alive.length) { this.steps = snap; this.rounds--; this.line = prm.line; }
     return { dead, kills: {} };
   }
 };
@@ -4739,6 +4781,7 @@ const Host = {
       if (m.done && this.cur.markDone) this.cur.ctx.setChip(pid, '✓', true);
     } else if (m.t === 'prog' && this.cur && this.cur.gid === m.gid && this.cur.g.tv.prog) {
       this.cur.g.tv.prog(pid, m.v);
+    } else if (m.t === 'ready') { if (this.ready) { this.ready.add(pid); this.onReady && this.onReady(pid); }
     } else if (m.t === 'live' && this.rv && this.rv.onLive) { this.rv.onLive(pid, m);
     } else if (m.t === 'rvpick' && this.rv && this.rv.open && this.rv.alive.has(pid) && m.pick) {
       this.rv.picks[pid] = m.pick; this.rv.lock(pid, this.rv.R.complete(m.pick));
@@ -4747,6 +4790,7 @@ const Host = {
   onJoin(pid, m) {
     let p = this.players[pid];
     const name = String(m.name || '').trim().slice(0, 12) || 'لاعب';
+    if (this.banned && this.banned.has(pid)) { this.net.send(pid, { t: 'kicked' }); return; }
     if (!p) {
       if (this.phase !== 'lobby') { this.net.send(pid, { t: 'wait', big: 'السهرة بلّشت', text: 'استنى لحد ما تخلص وادخل بالجاية' }); return; }
       if (this.list().length >= COLORS.length) { this.net.send(pid, { t: 'wait', big: 'الغرفة مليانة', text: 'أكثر إشي 12 لاعب' }); return; }
@@ -4763,6 +4807,8 @@ const Host = {
     const p = this.players[pid]; if (!p) return;
     const last = this.last[pid], cur = this.cur, rv = this.rv;
     if (this.phase === 'lobby') return this.send(pid, { t: 'wait', big: 'جاهز!', text: 'عينك عالشاشة الكبيرة' });
+    // in the middle of an intro: back to the rules and the «فهمت» button
+    if (this.onReady && this.leaderP() && this.leaderP().pid === pid) setTimeout(() => { if (this.onReady) this.send(pid, { t: 'askready' }); }, 400);
     // mid mini-game: jump back in with the time that's left
     if (cur && cur.startMsg && !cur.results[pid] && performance.now() < cur.startMsg.at + cur.startMsg.D - 2000) return this.send(pid, { ...cur.startMsg, el: performance.now() - cur.startMsg.at });
     // mid reveal pick: pick again with the time that's left
@@ -4794,8 +4840,9 @@ const Host = {
         <div class="lb-head"><div><div class="logo">التحدّي</div><div class="lb-tag">ألعاب سريعة، أسرار، وكشف — كل واحد على جواله</div></div>
           <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;align-self:flex-end"><div class="cnt"></div><div class="lb-dev"><button class="ab">+ بوت للتجربة</button><button class="cb">شيل البوتات</button></div></div></div>
         <div class="slots"></div>
+        <div class="lb-opt"><div class="seg im"><span>قبل كل لعبة:</span><button data-m="timer" class="${this.introMode() === 'timer' ? 'on' : ''}">⏱ عدّاد</button><button data-m="ready" class="${this.introMode() === 'ready' ? 'on' : ''}">👑 القائد بيبلّش</button></div></div>
         <div class="lb-foot"><button class="btn go st">ابدأ السهرة</button>
-          <div class="seg"><span>عدد الدورات</span>${Array.from({ length: mc }, (_, k) => `<button data-c="${k + 1}" class="${k + 1 === this.cycles ? 'on' : ''}">${k + 1}</button>`).join('')}</div>
+          <div class="seg cy"><span>عدد الدورات</span>${Array.from({ length: mc }, (_, k) => `<button data-c="${k + 1}" class="${k + 1 === this.cycles ? 'on' : ''}">${k + 1}</button>`).join('')}</div>
           <div class="hint" style="font-size:18px;font-weight:700;color:var(--muted)"></div></div>
       </div></div>`);
     const qr = $('.qr', s);
@@ -4804,18 +4851,38 @@ const Host = {
     $('.st', s).onclick = () => this.startNight();
     $('.ab', s).onclick = (e) => { e.stopPropagation(); this.addBot(); };
     $('.cb', s).onclick = (e) => { e.stopPropagation(); this.clearBots(); };
-    $$('.seg button', s).forEach((b) => (b.onclick = (e) => { e.stopPropagation(); this.cycles = +b.dataset.c; $$('.seg button', s).forEach((x) => x.classList.toggle('on', x === b)); this.renderRoster(); AU.play('click'); }));
+    $$('.seg.cy button', s).forEach((b) => (b.onclick = (e) => { e.stopPropagation(); this.cycles = +b.dataset.c; $$('.seg.cy button', s).forEach((x) => x.classList.toggle('on', x === b)); this.renderRoster(); AU.play('click'); }));
+    $$('.seg.im button', s).forEach((b) => (b.onclick = (e) => { e.stopPropagation(); try { localStorage.setItem('tahadi-intro', b.dataset.m); } catch (er) {} $$('.seg.im button', s).forEach((x) => x.classList.toggle('on', x === b)); AU.play('click'); this.renderRoster(); }));
     this.renderRoster();
     this.sendAll({ t: 'wait', big: 'جاهز!', text: 'عينك عالشاشة الكبيرة', reset: true });
     if (AU.ctx) Music.play('lobby');
   },
+  // the player who starts each game in «leader» mode: the one picked in the lobby, else the first human
+  leaderP() { const hs = this.list().filter((p) => !p.bot), on = hs.filter((p) => p.online), L = this.players[this.leader]; return L && !L.bot && L.online ? L : on[0] || hs[0] || null; },
+  removePlayer(pid) {
+    const p = this.players[pid]; if (!p) return;
+    if (!p.bot) { this.banned = this.banned || new Set(); this.banned.add(pid); this.net.send(pid, { t: 'kicked' }); }
+    delete this.players[pid]; this.order = this.order.filter((x) => x !== pid); if (this.leader === pid) this.leader = null;
+    AU.play('puff'); this.renderRoster();
+  },
+  slotMenu(pid, slot) {
+    $$('.smenu', TV.el).forEach((m) => m.remove());
+    const p = this.players[pid]; if (!p) return;
+    const m = document.createElement('div'); m.className = 'smenu';
+    m.innerHTML = `${p.bot ? '' : `<button class="ml">👑 خلّيه القائد</button>`}<button class="mr">✖ شيل ${esc(p.name)}</button>`;
+    slot.appendChild(m);
+    const ml = $('.ml', m); if (ml) ml.onclick = (e) => { e.stopPropagation(); this.leader = pid; AU.play('click'); this.renderRoster(); };
+    $('.mr', m).onclick = (e) => { e.stopPropagation(); this.removePlayer(pid); };
+  },
   renderRoster() {
     const box = $('.slots', TV.el); if (!box) return;
+    if (!box.dataset.wired) { box.dataset.wired = 1; box.addEventListener('click', (e) => { const sl = e.target.closest('.slot.on'); if (!sl || e.target.closest('.smenu')) return; e.stopPropagation(); this.slotMenu(sl.dataset.pid, sl); }); TV.el.addEventListener('click', () => $$('.smenu', TV.el).forEach((m) => m.remove())); }
+    const lead = this.leaderP();
     const ps = this.list(); this.shown = this.shown || new Set();
     box.innerHTML = Array.from({ length: 12 }, (_, i) => {
       const p = ps[i]; if (!p) return `<div class="slot">${ar(i + 1)}</div>`;
       const isNew = !this.shown.has(p.pid); this.shown.add(p.pid);
-      return `<div class="slot on ${isNew ? 'new' : ''} ${p.online ? '' : 'off'}"><div class="bob" style="animation-delay:${i * 0.17}s">${pBean(p, 70)}</div><div class="nm" style="background:${p.color}">${esc(p.name)}</div>${p.bot ? '<div class="bot">بوت</div>' : ''}</div>`;
+      return `<div class="slot on ${isNew ? 'new' : ''} ${p.online ? '' : 'off'}" data-pid="${p.pid}">${lead && lead.pid === p.pid && this.introMode() === 'ready' ? '<div class="crownb">👑</div>' : ''}<div class="bob" style="animation-delay:${i * 0.17}s">${pBean(p, 70)}</div><div class="nm" style="background:${p.color}">${esc(p.name)}</div>${p.bot ? '<div class="bot">بوت</div>' : ''}</div>`;
     }).join('');
     $('.cnt', TV.el).textContent = `${ar(ps.length)} / 12 لاعب`;
     const st = $('.st', TV.el), ok = ps.length >= 2; st.disabled = !ok;
@@ -4859,28 +4926,60 @@ const Host = {
   meta(c) { return `الدورة ${ar(c + 1)} · ${ar(this.gameNo)} من ${ar(this.totalGames)}`; },
 
   // ---------- intro (7 s) ----------
+  // before each game: the usual 10s countdown, or wait for everyone to tap «فهمت»
+  introMode() { try { return localStorage.getItem('tahadi-intro') || 'timer'; } catch (e) { return 'timer'; } },
   async intro(o) {
     const col = CATS[o.cat] || '#FFD23F';
     const s = TV.show(`<div class="intro" style="background:${col}"><div class="wm">${catIcon(o.cat, 560, '#1A1433', 2)}</div><div class="txt">
         <div style="display:flex;gap:10px;align-items:center"><span class="pill catpill" style="background:var(--ink);color:#fff;font-size:24px;padding:2px 20px">${catIcon(o.cat, 26, '#fff')}${o.cat}</span>${o.no ? `<span class="gno">${o.no}</span>` : ''}</div>
         <h1 style="${o.name.length > 9 ? 'font-size:104px' : ''}">${o.name}</h1><p>${o.line}</p>
-        <div class="secs">${'<i></i>'.repeat(10)}</div>
+        ${this.introMode() === 'ready' ? '<div class="rdy"><span class="rdt">اقروا الشرح — ولما تفهموا اكبسوا «فهمت ✓» عالجوال</span><div class="rdc"></div></div>' : `<div class="secs">${'<i></i>'.repeat(10)}</div>`}
         ${o.practice ? '<span class="pill" style="font-size:22px;padding:2px 18px">جرّب على جوالك — ما بتنحسب</span>' : ''}
       </div><div class="demo">${o.demo}<div class="count hidden"></div></div></div>`);
     o.after && o.after(s);
     if (o.uncover) setTimeout(o.uncover, 40);
     AU.play('whoosh'); setTimeout(() => AU.play('slam'), 180);
-    const secs = $$('.secs i', s), cnt = $('.count', s);
-    const t0 = performance.now();
-    for (let k = 0; k < 10; k++) {
-      secs[k].classList.add('on');
-      if (k === 2 && o.onPractice) o.onPractice();
-      if (k === 7 && o.onCount) o.onCount();
-      if (k >= 7) {
-        cnt.classList.remove('hidden'); cnt.textContent = String(10 - k);
-        cnt.style.animation = 'none'; void cnt.offsetWidth; cnt.style.animation = 'pop .3s'; AU.play('count');
+    const cnt = $('.count', s), rdc = $('.rdc', s), rdt = $('.rdt', s);
+    if (this.introMode() !== 'ready') {
+      const secs = $$('.secs i', s), t0 = performance.now();
+      for (let k = 0; k < 10; k++) {
+        secs[k].classList.add('on');
+        if (k === 2 && o.onPractice) o.onPractice();
+        if (k === 7 && o.onCount) o.onCount();
+        if (k >= 7) { cnt.classList.remove('hidden'); cnt.textContent = String(10 - k); cnt.style.animation = 'none'; void cnt.offsetWidth; cnt.style.animation = 'pop .3s'; AU.play('count'); }
+        await sleep(Math.max(0, t0 + (k + 1) * 1000 - performance.now()));
       }
-      await sleep(Math.max(0, t0 + (k + 1) * 1000 - performance.now()));
+      AU.play('go'); return;
+    }
+    // nobody starts before they get it: wait until every player on a phone taps «فهمت» (at least 6s, at most 35s)
+    // the leader's phone (or a tap/Enter on the big screen) starts the game once everyone gets it
+    let L = this.leaderP();
+    this.ready = new Set(); if (L) this.send(L.pid, { t: 'askready' });
+    const who = (L) => L ? `لما الكل يفهم — <b style="background:${L.color};padding:0 10px;border-radius:999px;border:3px solid var(--ink)">👑 ${esc(L.name)}</b> بيكبس «يلا» من جواله` : 'لما الكل يفهم اكبسوا «يلا» هون';
+    rdt.innerHTML = who(L);
+    rdc.innerHTML = '<button class="gobtn">يلا نبلّش ▶</button>';
+    let go = false; const t0 = performance.now();
+    const fire = () => { if (performance.now() - t0 > 3000) go = true; };
+    $('.gobtn', rdc).onclick = fire; const key = (e) => { if (e.key === 'Enter' || e.key === ' ') fire(); }; addEventListener('keydown', key);
+    this.onReady = (pid) => { if (L && pid === L.pid) fire(); };
+    let practiced = false;
+    while (!go) {
+      const el = performance.now() - t0;
+      if (!practiced && el > 1800) { practiced = true; o.onPractice && o.onPractice(); }
+      // the leader dropped out: the next player on a phone gets the button; nobody at all → don't hang
+      const LL = this.leaderP();
+      if (LL && L && LL.pid !== L.pid) { if (L) this.send(L.pid, { t: 'readyoff' }); L = LL; this.send(L.pid, { t: 'askready' }); rdt.innerHTML = who(L); }
+      if ((!LL || !LL.online) && el > 15000) go = true;
+      if (el > 120000) go = true;
+      await sleep(150);
+    }
+    removeEventListener('keydown', key);
+    this.onReady = null; this.sendAll({ t: 'readyoff' });
+    rdt.textContent = 'يلا!'; o.onCount && o.onCount();
+    for (let k = 3; k >= 1; k--) {
+      cnt.classList.remove('hidden'); cnt.textContent = String(k);
+      cnt.style.animation = 'none'; void cnt.offsetWidth; cnt.style.animation = 'pop .3s'; AU.play('count');
+      await sleep(1000);
     }
     AU.play('go');
   },
@@ -5418,6 +5517,9 @@ const PhoneProto = {
       case 'welcome': clearTimeout(this.slowT); clearTimeout(this.lostT); clearInterval(this.joinIv); this.me = m.you; this.total = m.you.total || 0; this.setBg(this.me.color); this.head(); if (!this.joined) { this.joined = true; this.lastPong = performance.now(); } this.burst(); break;
       case 'wait': if (m.reset) { this.titles = []; this.lastPlace = null; } this.msg(m.big, m.text); break;
       case 'intro': this.introScreen(m); break;
+      case 'askready': this.readyBtn(true); break;
+      case 'readyoff': this.readyBtn(false); break;
+      case 'kicked': try { sessionStorage.removeItem('tahadi-in-' + this.code); } catch (e) {} this.joined = false; this.me = null; this.stopGame(); this.head(); this.body().innerHTML = '<div class="ph-msg"><div class="big">انشلت من اللعبة 👋</div><div style="font-size:18px;font-weight:700;margin-top:10px">الشاشة الكبيرة شالتك من السهرة.</div></div>'; break;
       case 'practice': this.startGame(m, true); break;
       case 'count': this.countdown(); break;
       case 'start': this.startGame(m, false); break;
@@ -5433,7 +5535,17 @@ const PhoneProto = {
     this.stopGame(); this.bar(false);
     this.body().innerHTML = `<div class="wmsg"><span class="pill catp" style="background:${CATS[m.cat] || '#FFD23F'}">${catIcon(m.cat, 20)}${m.cat}</span><div class="big">${m.name}</div><div class="bub" style="font-size:19px">${m.line}</div><div class="dots"><i></i><i></i><i></i></div><div style="font-weight:800;opacity:.8">اقرا الشرح عالشاشة — وجرّب</div></div>`;
   },
+  // «فهمت ✓» floats over the intro / practice game until the TV starts the countdown
+  readyBtn(on) {
+    $$('.rdybtn').forEach((b) => b.remove());
+    if (!on) return;
+    const h = this.q('.ph-head'); if (!h) return;
+    const b = document.createElement('button'); b.className = 'rdybtn'; b.textContent = 'يلا نبلّش ▶';
+    b.onclick = () => { if (b.classList.contains('done')) return; b.classList.add('done'); b.textContent = 'بلّشنا ✓'; this.net.send({ t: 'ready' }); AU.play('click'); };
+    h.appendChild(b);
+  },
   countdown() {
+    this.readyBtn(false);
     const b = this.body();
     $$('.overlay', b).forEach((x) => x.remove());
     let n = 3; const o = document.createElement('div'); o.className = 'overlay'; o.innerHTML = `<div>جاهز؟</div><div class="cdn" style="background:#FF5A5F">3</div>`; b.appendChild(o);
