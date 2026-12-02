@@ -688,6 +688,80 @@ body.pv-mode{background:#0E0A1F}
 .smenu .mr{background:#FF5A5F;color:#fff}
 .gobtn{font:inherit;font-size:30px;font-weight:800;padding:10px 34px;border-radius:999px;border:5px solid var(--ink);background:#3DDC84;color:var(--ink);box-shadow:0 7px 0 var(--ink);cursor:pointer;animation:rdyb 1.4s ease-in-out infinite}
 
+/* ---------- batch 8 games + live reveals ---------- */
+.wword{font-size:64px;font-weight:800;color:var(--ink);text-align:center;line-height:1.3}
+.wgap{display:inline-block;min-width:.9em;border-bottom:6px solid #FF5A5F;color:#FF5A5F;animation:tlpulse 1s infinite}
+.wopt{height:92px;font-size:52px;font-weight:800;background:#fff;color:var(--ink);border:5px solid var(--ink)}
+div.wopt{width:96px;display:flex;align-items:center;justify-content:center;border-radius:20px;box-shadow:0 6px 0 var(--ink)}
+.pbtn.wopt.no{background:#FFD0D0}.pbtn.wopt.yes{background:#C8F7DC}
+.slmeter{width:46px;border:5px solid var(--ink);border-radius:23px;position:relative;overflow:visible;background:#fff}
+.slfill{position:absolute;left:0;right:0;bottom:0;border-radius:18px;background:linear-gradient(0deg,#3DDC84,#FFD23F 60%,#FF5A5F)}
+.slmark{position:absolute;left:-12px;right:-12px;height:12px;border-radius:6px;background:var(--ink)}
+.slface.slapped svg,.slc.slapped .sf svg{animation:slapwob .5s}
+@keyframes slapwob{0%{transform:none}20%{transform:rotate(-12deg) scale(1.05)}45%{transform:rotate(8deg)}70%{transform:rotate(-4deg)}100%{transform:none}}
+.slpop{position:absolute;top:10%;left:0;right:0;text-align:center;font-size:48px;font-weight:800;color:#FF5A5F;-webkit-text-stroke:3px #1A1433;paint-order:stroke;animation:pop .3s}
+.sstars{animation:spin 2s linear infinite;transform-origin:100px 30px}
+.tok.phys{transition:none}
+.tok.duck2 .tj{animation:tokduck .62s ease-out}
+@keyframes tokduck{0%,100%{transform:none}30%,70%{transform:scaleY(.5) translateY(50%)}}
+.tok.dashfx .tj{animation:dashfx .35s}
+@keyframes dashfx{0%{filter:none}40%{filter:drop-shadow(0 0 12px #FFD23F) brightness(1.3)}100%{filter:none}}
+.mnotes{position:absolute;top:10px;left:0;right:0;text-align:center;font-size:56px;transition:opacity .3s;animation:notes 1s ease-in-out infinite alternate}
+@keyframes notes{to{transform:translateY(-10px) rotate(4deg)}}
+.mstat{position:absolute;top:44%;left:0;right:0;text-align:center;font-size:110px;font-weight:800;color:#FF5A5F;-webkit-text-stroke:8px #1A1433;paint-order:stroke;z-index:9}
+.musb.dancing .tok .tj,.dancing .tok .tj{animation:dance .45s ease-in-out infinite alternate}
+@keyframes dance{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(8deg) translateY(-12%)}}
+.rtl{position:absolute;bottom:-28px;left:50%;transform:translateX(-50%);background:#fff;color:#1A1433;z-index:6;border:3px solid var(--ink);border-radius:999px;padding:0 8px;font-size:17px;font-weight:800;white-space:nowrap}
+.rtl.bad{background:#FF5A5F;color:#fff}
+.mbig{width:min(70vw,280px);aspect-ratio:1;border-radius:50%;border:8px solid var(--ink);font:inherit;font-size:54px;font-weight:800;box-shadow:0 10px 0 var(--ink);color:var(--ink)}
+.mbig.wait{background:#C9CED6;animation:dance .5s ease-in-out infinite alternate}
+.mbig.go{background:#FF5A5F;color:#fff;animation:pop .25s}
+.mbig.done{background:#3DDC84}.mbig.bad{background:#6b6590;color:#fff}
+.rlb .rllane{position:absolute;left:20px;right:170px;background:rgba(255,255,255,.08);border-radius:12px}
+.rlfinl{position:absolute;top:20px;bottom:20px;right:170px;width:10px;background:repeating-linear-gradient(#fff 0 14px,#1A1433 14px 28px);border:2px solid #1A1433}
+.rldollb{position:absolute;right:0;top:120px}
+.rlsig{position:absolute;right:0;top:20px;width:160px;text-align:center;font-size:30px;font-weight:800;border:5px solid var(--ink);border-radius:20px;padding:10px 0}
+.rlsig.g{background:#3DDC84}.rlsig.r{background:#FF5A5F;color:#fff}.rlsig.turn{background:#FFD23F}
+.rltrack{position:relative;height:52px;background:repeating-linear-gradient(90deg,#E8E2D0 0 20px,#DCD4BC 20px 40px);border:4px solid var(--ink);border-radius:14px;direction:ltr}
+.rlme{position:absolute;top:2px;transition:left .15s linear}
+.rlfin{position:absolute;right:4px;top:8px;font-size:26px}
+.rltrack .rlme{left:0}
+.rldoll svg{max-height:22vh;width:auto}
+.smctl{display:flex;gap:10px;align-items:stretch;direction:ltr}
+.smpad{flex:1.6;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,62px);gap:6px}
+.smpad .smd{height:auto;font-size:30px;background:#3A86FF;color:#fff;padding:0}
+.smd[data-d="u"]{grid-column:2;grid-row:1}.smd[data-d="l"]{grid-column:1;grid-row:2}.smd[data-d="d"]{grid-column:2;grid-row:2}.smd[data-d="r"]{grid-column:3;grid-row:2}
+.smdash{flex:1;height:auto;font-size:26px;background:#FF5A5F;color:#fff;line-height:1.2}
+.smdash.cool{opacity:.4;filter:grayscale(1)}
+.smbox canvas{border-radius:50%}
+
+.ph-body{position:relative}
+.doneov{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(26,20,51,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border-radius:24px;color:#fff;animation:pop .3s}
+.doneov .dk{width:110px;height:110px;border-radius:50%;background:#3DDC84;border:6px solid #fff;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:800;color:#1A1433}
+.doneov .dt{font-size:44px;font-weight:800}
+.doneov .ds{font-size:20px;font-weight:700;opacity:.85}
+
+.slzone{position:absolute;left:0;right:0;top:0;height:18%;border-radius:18px 18px 0 0;outline:3px dashed rgba(26,20,51,.5);outline-offset:-3px}
+.slhand{position:absolute;top:30%;font-size:110px;z-index:5;animation:slhandR .35s ease-out forwards;pointer-events:none}
+.slhand.r{right:-10%}.slhand.l{left:-10%;animation-name:slhandL}
+@keyframes slhandR{0%{transform:translateX(60%) rotate(30deg);opacity:1}60%{transform:translateX(-40%) rotate(-10deg)}100%{transform:translateX(-50%) rotate(-12deg);opacity:0}}
+@keyframes slhandL{0%{transform:translateX(-60%) scaleX(-1) rotate(30deg);opacity:1}60%{transform:translateX(40%) scaleX(-1) rotate(-10deg)}100%{transform:translateX(50%) scaleX(-1);opacity:0}}
+.slflash{animation:slflash .3s}
+@keyframes slflash{0%{filter:brightness(2.2)}100%{filter:none}}
+.spinE{animation:spin 1s linear infinite;transform-origin:118px 96px}
+
+.dklane{position:absolute;left:0;right:0}
+.dklane .dkg{position:absolute;left:0;right:0;bottom:0;height:8px;background:#8BC34A;border-top:3px solid #1A1433}
+.dkobs{position:absolute;inset:0;pointer-events:none;z-index:6}
+.dko{position:absolute;border:3px solid #1A1433}
+.dko.low{background:radial-gradient(circle,#B9773A 0 30%,#7A4A1E 31% 36%,#B9773A 37%);border-radius:50%}
+.dko.high{background:#8B5A2B;border-radius:999px}
+
+.smstick{flex:1.6;height:150px;border-radius:50%;max-width:150px;margin:0 auto;background:radial-gradient(circle,#3B3170 0 45%,#2B2150 46%);border:6px solid #1A1433;position:relative;touch-action:none;box-shadow:inset 0 6px 0 rgba(0,0,0,.25)}
+.smstick.on{border-color:#3A86FF}
+.smknob{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8FB8FF,#3A86FF);border:5px solid #1A1433;box-shadow:0 5px 0 #1A1433;pointer-events:none;transition:transform .05s}
+.smctl .smdash{max-width:150px}
+
 </style>
 </head>
 <body>
@@ -1004,6 +1078,9 @@ const AU = {
       case 'boom':
         this.osc('sine', 110, t, 0.9, 1, null, 30); this.noise(t, 1.1, 0.9, 'lowpass', 900); this.noise(t, 0.25, 0.6, 'highpass', 2500); break;
       case 'puff': this.noise(t, 0.35, 0.35, 'lowpass', 600); break;
+      case 'slap': this.noise(t, 0.05, 1, 'highpass', 2400, null, 0.7); this.noise(t, 0.09, 0.8, 'bandpass', 1300, null, 1.4); this.osc('sine', 190, t, 0.12, 0.6, null, 60); break;
+      case 'slapbig': this.noise(t, 0.06, 1, 'highpass', 2000, null, 0.7); this.noise(t, 0.12, 1, 'bandpass', 1100, null, 1.2); this.osc('sine', 160, t, 0.18, 0.9, null, 45); this.noise(t + 0.05, 0.5, 0.25, 'highpass', 6000, null, 0.6); break;
+      case 'kick': this.osc('sine', 140, t, 0.14, 0.9, null, 50); this.noise(t, 0.05, 0.5, 'bandpass', 900, null, 1); break;
       case 'crash': for (let i = 0; i < 5; i++) { this.noise(t + i * 0.04, 0.18, 0.4, 'highpass', 3000 + i * 500, null, 2); this.osc('triangle', 1800 + Math.random() * 1500, t + i * 0.04, 0.12, 0.12); } break;
       case 'shot': this.noise(t, 0.18, 0.7, 'bandpass', 1500, null, 0.6); this.osc('square', 300, t, 0.12, 0.2, null, 80); break;
       case 'drum': for (let i = 0; i < 14; i++) this.noise(t + i * 0.06, 0.07, 0.15 + i * 0.02, 'bandpass', 220, null, 1.2); break;
@@ -3850,6 +3927,360 @@ const G_THIEF = {
 
 GAMES.push(G_HOOP, G_TF, G_SHADOW, G_SORT, G_BALANCE, G_MIRROR, G_THIEF);
 
+// ================= new mini-games (batch 8) =================
+const swipeEnd = (pts, end, ms = 150) => { const st = pts.find((p) => end.t - p.t < ms) || pts[0]; return { dx: end.x - st.x, dy: end.y - st.y, dt: Math.max(16, end.t - st.t) }; };
+// collects a finger flick on a canvas box: onFlick({dx, dy, dt, start, end})
+function flicker(box, at, onFlick, ok = () => true) {
+  let pts = [];
+  box.addEventListener('pointerdown', (e) => { e.preventDefault(); if (!ok()) return; pts = [{ ...at(e), t: performance.now() }]; try { box.setPointerCapture(e.pointerId); } catch (er) {} });
+  box.addEventListener('pointermove', (e) => { if (pts.length) { pts.push({ ...at(e), t: performance.now() }); if (pts.length > 40) pts.shift(); } });
+  const up = (e) => { if (!pts.length) return; const end = { ...at(e), t: performance.now() }, s = swipeEnd(pts, end); const start = pts[0]; pts = []; if (ok()) onFlick({ ...s, start, end }); };
+  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', () => (pts = []));
+}
+const bigMsg = (c, msg, x, y, now) => { if (!msg || now > msg.until) return; c.font = '800 32px sans-serif'; c.textAlign = 'center'; c.lineWidth = 7; c.strokeStyle = INK; c.strokeText(msg.t, x, y); c.fillStyle = msg.col; c.fillText(msg.t, x, y); };
+
+// ---------- الكلمة الناقصة ----------
+const MW_WORDS = [['قهوة', 1, 'حخع'], ['مدرسة', 2, 'زذو'], ['مستشفى', 3, 'سصض'], ['تلفزيون', 3, 'رذط'], ['برتقال', 2, 'ثني'], ['طاولة', 3, 'نرك'], ['مطبخ', 2, 'نتي'], ['حديقة', 3, 'فغع'], ['شوكولاتة', 4, 'نكر'], ['سيارة', 3, 'زذو'], ['مفتاح', 2, 'ثني'], ['كمبيوتر', 5, 'ثطن'], ['بطاطا', 2, 'وين'], ['فراولة', 4, 'نرك'], ['دجاجة', 2, 'وير'], ['خروف', 1, 'زذد'], ['عصفور', 2, 'قغع'], ['تمساح', 2, 'شصث'], ['زرافة', 3, 'قغع'], ['حصان', 1, 'ضسط'], ['أرنب', 2, 'تبي'], ['قطة', 1, 'ظضك'], ['مطار', 1, 'ظضص'], ['طيارة', 2, 'ورن'], ['شمسية', 2, 'شصث'], ['مخدة', 1, 'حجغ'], ['بطانية', 3, 'تبل'], ['صابون', 2, 'تني'], ['فرشاة', 2, 'سصث'], ['مكنسة', 2, 'تبي'], ['ثلاجة', 1, 'نكر'], ['غسالة', 1, 'شصز'], ['تفاحة', 2, 'وير'], ['موزة', 2, 'رذو'], ['بطيخ', 1, 'ظضص'], ['بندورة', 3, 'رزي'], ['كنافة', 2, 'وير'], ['فلافل', 3, 'قغع'], ['منسف', 2, 'شصث'], ['شاورما', 3, 'زذو'], ['مدينة', 3, 'تبل'], ['جامعة', 3, 'غحه'], ['مكتبة', 2, 'ثني'], ['ملعب', 1, 'نكع'], ['كرسي', 1, 'زذد'], ['شباك', 1, 'تني'], ['قلم', 1, 'نكع'], ['دفتر', 1, 'قغع'], ['مسطرة', 2, 'ظضص'], ['ممحاة', 2, 'جخه'], ['ساعة', 2, 'غحه'], ['هاتف', 2, 'ثني'], ['نظارة', 1, 'طضز'], ['طاووس', 3, 'رزي']];
+const NONCONN = 'اأإآدذرزوؤة';
+const wordFace = (w, i) => { const pre = w.slice(0, i), post = w.slice(i + 1), m = w[i]; const a = pre && !NONCONN.includes(pre[pre.length - 1]) ? 'ـ' : '', b = post && !NONCONN.includes(m) ? 'ـ' : ''; return `${pre}${a}<span class="wgap">؟</span>${b}${post}`; };
+const wordRounds = (r) => shuffle(MW_WORDS.map((x) => x.slice()), r).map(([w, i, wr]) => ({ w, i, opts: shuffle([w[i], ...wr.split('')], r) }));
+const G_WORD = {
+  id: 'word', name: 'الكلمة الناقصة', cat: 'ألغاز وعقل', dur: 35, mode: 'score',
+  line: 'كلمة ناقصها حرف — اختار الحرف الصح بأسرع وقت! كل ما جاوبت أسرع نقاطك أكثر، والغلط بيوقّفك ثانية',
+  demo() { return card(`<div style="display:flex;flex-direction:column;align-items:center;gap:22px"><div class="wword" style="font-size:96px">${wordFace('قهوة', 1)}</div><div style="display:flex;gap:14px">${['ح', 'ه', 'خ', 'ع'].map((l) => `<div class="wopt" style="${l === 'ه' ? 'background:#3DDC84' : ''}">${l}</div>`).join('')}</div></div>`); },
+  setup(r) { return { seed: Math.floor(r() * 1e9) }; },
+  phone(el, data, api) {
+    const R = wordRounds(mulberry(api.practice ? 9 : data.seed));
+    el.innerHTML = `<div class="ph-card hud" style="display:flex;justify-content:space-between;align-items:center;padding:8px 16px;font-size:20px;font-weight:800"><span>صح: <span class="ok" style="font-size:26px">0</span></span><span>نقاط: <span class="sc" style="font-size:26px">0</span></span></div>
+      <div class="ph-card wbox" style="flex:1;display:flex;align-items:center;justify-content:center"><div class="wword"></div></div>
+      <div class="wopts" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div>`;
+    const ww = $('.wword', el), wo = $('.wopts', el), sc = $('.sc', el), okd = $('.ok', el), wb = $('.wbox', el);
+    let i = 0, score = 0, ok = 0, lock = 0, t0 = 0, lastT = 0;
+    const show = () => { const q = R[i % R.length]; ww.innerHTML = wordFace(q.w, q.i); wo.innerHTML = q.opts.map((l) => `<button class="pbtn wopt" data-l="${l}">${l}</button>`).join(''); t0 = performance.now(); };
+    wo.addEventListener('pointerdown', (e) => {
+      const b = e.target.closest('.wopt'); if (!b || performance.now() < lock) return; e.preventDefault();
+      const q = R[i % R.length];
+      if (b.dataset.l === q.w[q.i]) { const sec = (performance.now() - t0) / 1000; const p = 100 + Math.round(60 * clamp(1 - (sec - 1) / 4, 0, 1)); score += p; ok++; lastT = api.now(); sc.textContent = score; okd.textContent = ok; api.prog(ok); AU.play('good'); ww.innerHTML = `<span style="color:#1E9A5A">${q.w}</span>`; lock = performance.now() + 450; i++; setTimeout(show, 450); }
+      else { AU.play('bad'); b.classList.add('no'); wb.classList.remove('shakeit'); void wb.offsetWidth; wb.classList.add('shakeit'); $(`.wopt[data-l="${q.w[q.i]}"]`, wo).classList.add('yes'); ww.innerHTML = q.w; lock = performance.now() + 1100; i++; setTimeout(show, 1100); }
+    });
+    show();
+    return { result() { return { score, payload: { ok, score }, time: lastT || 99999 }; }, stop() {} };
+  },
+  tv: { start(stage, d, ctx) { this.ctx = ctx; stage.innerHTML = centerBox(G_WORD.demo()); ctx.players.forEach((p) => ctx.setChip(p.pid, '0')); }, prog(pid, v) { this.ctx.setChip(pid, `${ar(v)} ✓`); } },
+  label(r) { return `${ar(r.payload?.ok || 0)} كلمات`; },
+  bot(d, r) { const n = clamp(Math.round(9 + gauss(r) * 3), 1, 18), per = 34000 / (n + 0.5), s = n * 130; return { final: { score: s, done: false, time: n * per, payload: { ok: n, score: s } }, prog: (ms) => Math.min(n, Math.floor(ms / per)) }; }
+};
+
+// ---------- العجلة ----------
+const WHEEL_COLS = [['#FF5A5F', 'الأحمر'], ['#3A86FF', 'الأزرق'], ['#3DDC84', 'الأخضر'], ['#FFD23F', 'الأصفر'], ['#C77DFF', 'البنفسجي'], ['#FF9F1C', 'البرتقالي']];
+function wheelRounds(r) {
+  return Array.from({ length: 8 }, (_, k) => {
+    const n = [6, 6, 8, 8, 10, 10, 12, 12][k], segs = [];
+    for (let i = 0; i < n; i++) segs.push(i % WHEEL_COLS.length);
+    const sh = shuffle(segs, r), tgt = sh[Math.floor(r() * n)];
+    // late rounds: the target colour appears once, everything else is other colours
+    if (k >= 6) { const keep = sh.indexOf(tgt); sh.forEach((c, i) => { if (c === tgt && i !== keep) sh[i] = (tgt + 1 + (i % 3)) % WHEEL_COLS.length; }); }
+    const w = (1.6 + k * 0.38) * (r() < 0.5 ? 1 : -1);
+    return { segs: sh, tgt, w, flip: k >= 4 ? 0.9 + r() * 1.6 : 0, a0: r() * Math.PI * 2 };
+  });
+}
+const G_WHEEL = {
+  id: 'wheel', name: 'العجلة', cat: 'دقة وتوقيت', dur: 46, mode: 'score',
+  line: 'العجلة بتلف — اكبس «وقّف!» لما اللون المطلوب يكون تحت السهم. بالنص بالزبط = بونص! 8 جولات، وكل مرة أسرع والقطع أصغر — وأحياناً بتعكس اتجاهها',
+  demo() { const R = wheelRounds(mulberry(3))[2]; return card(`<div style="display:flex;flex-direction:column;align-items:center;gap:10px"><div style="font-size:30px;font-weight:800">وقّف على <span style="color:${WHEEL_COLS[R.tgt][0]};-webkit-text-stroke:1px #1A1433">${WHEEL_COLS[R.tgt][1]}</span></div>${wheelSvg(R.segs, 0.3, 260)}</div>`); },
+  setup(r) { return { seed: Math.floor(r() * 1e9) }; },
+  phone(el, data, api) {
+    const RS = wheelRounds(mulberry(api.practice ? 21 : data.seed));
+    el.innerHTML = `<div class="ph-card hud" style="display:flex;justify-content:space-between;align-items:center;padding:8px 16px;font-weight:800"><span class="rd" style="font-size:19px"></span><span style="font-size:20px">نقاط: <span class="sc" style="font-size:26px">0</span></span></div>
+      <div class="ph-card" style="padding:8px;text-align:center;font-size:24px;font-weight:800">وقّف على <span class="tg"></span></div>
+      <div class="whbox" style="flex:1;min-height:0;display:flex"></div>
+      <button class="pbtn wstop" style="height:100px;font-size:40px;background:#FF5A5F;color:#fff">وقّف! ✋</button>`;
+    const box = $('.whbox', el), rd = $('.rd', el), sc = $('.sc', el), tg = $('.tg', el), bt = $('.wstop', el);
+    const { c } = fitCanvas(box, 330, 330);
+    let k = -1, R = null, a = 0, w = 0, tStart = 0, stopped = false, score = 0, hits = 0, msg = null, lastT = 0, flipped = false, lastNow = performance.now();
+    const next = () => { k++; if (k >= 8) { bt.disabled = true; rd.textContent = 'خلصت!'; api.finish(); return; } R = RS[k]; a = R.a0; w = R.w; tStart = performance.now(); stopped = false; flipped = false; bt.disabled = false; rd.textContent = `الجولة ${k + 1} من 8`; tg.innerHTML = `<span style="color:${WHEEL_COLS[R.tgt][0]};-webkit-text-stroke:1.5px #1A1433">${WHEEL_COLS[R.tgt][1]}</span>`; };
+    const segAt = () => { const n = R.segs.length, s = (Math.PI * 2) / n; let u = ((-Math.PI / 2 - a) % (Math.PI * 2) + Math.PI * 4) % (Math.PI * 2); const i = Math.floor(u / s); return { i, off: (u - i * s) / s }; };
+    const judge = (timeout) => {
+      stopped = true; bt.disabled = true;
+      const { i, off } = segAt(), good = !timeout && R.segs[i] === R.tgt;
+      if (good) { const bonus = Math.round(60 * (1 - Math.abs(off - 0.5) * 2)); const p = 100 + bonus; score += p; hits++; lastT = api.now(); sc.textContent = score; api.prog(hits); AU.play(bonus > 45 ? 'coin' : 'good'); msg = { t: bonus > 45 ? `بالنص! +${p}` : `+${p}`, col: '#3DDC84', until: performance.now() + 900 }; }
+      else { AU.play('bad'); msg = { t: timeout ? 'خلص الوقت!' : 'غلط!', col: '#FF5A5F', until: performance.now() + 900 }; }
+      setTimeout(next, 1000);
+    };
+    bt.addEventListener('pointerdown', (e) => { e.preventDefault(); if (!stopped && R) judge(false); });
+    next();
+    const stop = rafLoop((dt, now) => {
+      if (R && !stopped) { const el2 = (now - tStart) / 1000; if (R.flip && !flipped && el2 > R.flip) { flipped = true; w = -w; } a += w * dt; if (el2 > 6) judge(true); }
+      c.clearRect(0, 0, 330, 330); if (!R) return;
+      c.save(); c.translate(165, 175); const n = R.segs.length, s = (Math.PI * 2) / n;
+      for (let i = 0; i < n; i++) { c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 140, a + i * s, a + (i + 1) * s); c.closePath(); c.fillStyle = WHEEL_COLS[R.segs[i]][0]; c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke(); }
+      c.beginPath(); c.arc(0, 0, 140, 0, Math.PI * 2); c.lineWidth = 7; c.stroke(); c.beginPath(); c.arc(0, 0, 18, 0, Math.PI * 2); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 4; c.stroke(); c.restore();
+      c.beginPath(); c.moveTo(165, 48); c.lineTo(150, 18); c.lineTo(180, 18); c.closePath(); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 4; c.strokeStyle = INK; c.stroke();
+      bigMsg(c, msg, 165, 180, now);
+    });
+    return { result() { return { score, payload: { hits, score }, time: lastT || 99999 }; }, stop() { stop(); } };
+  },
+  tv: { start(stage, d, ctx) { this.ctx = ctx; stage.innerHTML = centerBox(G_WHEEL.demo()); ctx.players.forEach((p) => ctx.setChip(p.pid, '0/8')); }, prog(pid, v) { this.ctx.setChip(pid, `${ar(v)}/8`); } },
+  label(r) { return `${ar(r.payload?.hits || 0)} من 8`; },
+  bot(d, r) { const h = clamp(Math.round(5 + gauss(r) * 1.6), 0, 8), s = h * 130; return { final: { score: s, done: true, time: 40000, payload: { hits: h, score: s } }, doneAt: 40000 + r() * 4000, prog: (ms) => Math.min(h, Math.floor((ms / 40000) * h)) }; }
+};
+function wheelSvg(segs, a, size) { const n = segs.length, s = 360 / n, R = size / 2 - 8; let p = ''; for (let i = 0; i < n; i++) { const a1 = ((a * 180) / Math.PI + i * s) * (Math.PI / 180), a2 = a1 + s * (Math.PI / 180); p += `<path d="M${size / 2} ${size / 2} L${size / 2 + R * Math.cos(a1)} ${size / 2 + R * Math.sin(a1)} A${R} ${R} 0 0 1 ${size / 2 + R * Math.cos(a2)} ${size / 2 + R * Math.sin(a2)} Z" fill="${WHEEL_COLS[segs[i]][0]}" stroke="#1A1433" stroke-width="3"/>`; } return `<svg width="${size}" height="${size + 20}" viewBox="0 -20 ${size} ${size + 20}">${p}<circle cx="${size / 2}" cy="${size / 2}" r="${R}" fill="none" stroke="#1A1433" stroke-width="7"/><circle cx="${size / 2}" cy="${size / 2}" r="16" fill="#fff" stroke="#1A1433" stroke-width="4"/><path d="M${size / 2} 22 L${size / 2 - 14} -8 L${size / 2 + 14} -8 Z" fill="#fff" stroke="#1A1433" stroke-width="4"/></svg>`; }
+
+// ---------- الهوكي (الزحليقة) ----------
+// a long table; the puck slides and slows; it scores the band it stops in (narrow bands = more points)
+const PUCK_BANDS = [{ p: 100, h: 22 }, { p: 50, h: 34 }, { p: 25, h: 48 }, { p: 10, h: 70 }];
+const G_PUCK = {
+  id: 'puck', name: 'الزحليقة', cat: 'دقة وتوقيت', dur: 30, mode: 'score',
+  line: 'اسحب القرص لفوق وفلته — بيتزحلق وبيبطّئ، ونقاطك حسب الشريط اللي بيوقف عليه: كل ما بعد الشريط أضيق ونقاطه أعلى. إذا طلع من آخر الطاولة = صفر! 3 رميات',
+  demo() { return card(`<svg width="230" height="330" viewBox="0 0 230 330"><rect x="10" y="10" width="210" height="310" rx="20" fill="#E9F6FF" stroke="#1A1433" stroke-width="6"/>${PUCK_BANDS.reduce((acc, b, i) => { const y = acc.y; acc.s += `<rect x="14" y="${y}" width="202" height="${b.h}" fill="${['#FF5A5F', '#FF9F1C', '#FFD23F', '#3DDC84'][i]}" opacity=".8"/><text x="115" y="${y + b.h / 2 + 8}" font-size="${16 + i * 2}" font-weight="800" text-anchor="middle" fill="#1A1433">${b.p}</text>`; acc.y += b.h; return acc; }, { y: 22, s: '' }).s}<circle cx="115" cy="280" r="20" fill="#1A1433"/><circle cx="115" cy="276" r="20" fill="#3A86FF" stroke="#1A1433" stroke-width="4"/><path d="M115 250 V215" stroke="#1A1433" stroke-width="5" stroke-dasharray="6 6"/></svg>`); },
+  setup() { return {}; },
+  phone(el, data, api) {
+    el.innerHTML = `<div class="ph-card hud" style="display:flex;justify-content:space-between;align-items:center;padding:8px 16px;font-weight:800"><span class="rd" style="font-size:19px"></span><span style="font-size:20px">نقاط: <span class="sc" style="font-size:26px">0</span></span></div>
+      <div class="pkbox" style="flex:1;min-height:0;display:flex;touch-action:none;background:#BCDDF3;border-radius:22px"></div>`;
+    const box = $('.pkbox', el), rd = $('.rd', el), sc = $('.sc', el);
+    const W = 300, H = 560, { c, at } = fitCanvas(box, W, H);
+    const top = 26; let y0 = top; const bands = PUCK_BANDS.map((b) => { const o = { ...b, y: y0 }; y0 += b.h; return o; });
+    const START = { x: W / 2, y: H - 70 };
+    let shot = 0, puck = { ...START, vx: 0, vy: 0, on: false }, old = [], score = 0, msg = null, lastT = 0, done = false;
+    const DEC = 330; // px/s² friction
+    rd.textContent = 'الرمية 1 من 3';
+    const scoreAt = (x, y) => { if (y < top || x < 10 || x > W - 10) return 0; for (const b of bands) if (y >= b.y && y < b.y + b.h) return b.p; return 0; };
+    flicker(box, at, ({ dx, dy, dt }) => {
+      if (dy > -20) return; const sp = Math.min(1400, Math.hypot(dx, dy) / (dt / 1000) * 0.85), ang = Math.atan2(dy, dx);
+      puck.vx = Math.cos(ang) * sp; puck.vy = Math.sin(ang) * sp; puck.on = true; AU.play('whoosh');
+    }, () => !puck.on && !done && Math.hypot(0, 0) === 0);
+    const stop = rafLoop((dt, now) => {
+      if (puck.on) {
+        const sp = Math.hypot(puck.vx, puck.vy), ns = Math.max(0, sp - DEC * dt);
+        if (sp > 0) { puck.vx *= ns / sp; puck.vy *= ns / sp; }
+        puck.x += puck.vx * dt; puck.y += puck.vy * dt;
+        if (puck.x < 26) { puck.x = 26; puck.vx = Math.abs(puck.vx) * 0.8; AU.play('tock'); } if (puck.x > W - 26) { puck.x = W - 26; puck.vx = -Math.abs(puck.vx) * 0.8; AU.play('tock'); }
+        const off = puck.y < top - 14;
+        if (ns === 0 || off) {
+          puck.on = false; const p = off ? 0 : scoreAt(puck.x, puck.y); score += p; shot++; lastT = api.now(); sc.textContent = score; api.prog({ s: score, n: shot });
+          msg = { t: off ? 'طلع برا! 0' : p ? `+${p}` : 'قصير! 0', col: p ? '#3DDC84' : '#FF5A5F', until: performance.now() + 1000 }; AU.play(p >= 50 ? 'coin' : p ? 'good' : 'bad');
+          old.push({ x: puck.x, y: off ? top - 30 : puck.y });
+          setTimeout(() => { if (shot >= 3) { done = true; rd.textContent = 'خلصت!'; api.finish(); return; } puck = { ...START, vx: 0, vy: 0, on: false }; rd.textContent = `الرمية ${shot + 1} من 3`; }, 1100);
+        }
+      }
+      // table
+      c.fillStyle = '#5B3A1E'; rrect(c, 0, 0, W, H, 22); c.fill();
+      const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#F4FBFF'); g.addColorStop(1, '#D7EEFB'); c.fillStyle = g; rrect(c, 10, 10, W - 20, H - 20, 16); c.fill();
+      const cols = ['#FF5A5F', '#FF9F1C', '#FFD23F', '#3DDC84'];
+      bands.forEach((b, i) => { c.globalAlpha = 0.78; c.fillStyle = cols[i]; c.fillRect(10, b.y, W - 20, b.h); c.globalAlpha = 1; c.fillStyle = INK; c.font = `800 ${16 + i * 3}px sans-serif`; c.textAlign = 'center'; c.fillText(b.p, W / 2, b.y + b.h / 2 + 7); });
+      c.fillStyle = 'rgba(255,90,95,.25)'; c.fillRect(10, 10, W - 20, top - 10);
+      c.strokeStyle = 'rgba(26,20,51,.25)'; c.setLineDash([8, 8]); c.lineWidth = 3; c.beginPath(); c.moveTo(20, H - 130); c.lineTo(W - 20, H - 130); c.stroke(); c.setLineDash([]);
+      const drawPuck = (x, y, a, col) => { c.globalAlpha = a; c.beginPath(); c.ellipse(x, y + 5, 22, 10, 0, 0, Math.PI * 2); c.fillStyle = 'rgba(0,0,0,.25)'; c.fill(); c.beginPath(); c.arc(x, y, 20, 0, Math.PI * 2); c.fillStyle = col; c.fill(); c.lineWidth = 4; c.strokeStyle = INK; c.stroke(); c.beginPath(); c.arc(x, y, 10, 0, Math.PI * 2); c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 3; c.stroke(); c.globalAlpha = 1; };
+      old.forEach((o) => drawPuck(o.x, o.y, 0.35, api.me.color));
+      if (!done) drawPuck(puck.x, puck.y, 1, api.me.color);
+      if (!puck.on && !done && shot < 3) { c.fillStyle = 'rgba(26,20,51,.55)'; c.font = '800 17px sans-serif'; c.textAlign = 'center'; c.fillText('اسحب لفوق وفلّت ☝', W / 2, H - 22); }
+      bigMsg(c, msg, W / 2, H / 2, now);
+    });
+    return { result() { return { score, payload: { score }, time: lastT || 99999 }; }, stop() { stop(); } };
+  },
+  tv: { start(stage, d, ctx) { this.ctx = ctx; stage.innerHTML = centerBox(G_PUCK.demo()); ctx.players.forEach((p) => ctx.setChip(p.pid, '0')); }, prog(pid, v) { if (v && typeof v === 'object') this.ctx.setChip(pid, `${ar(v.s)} · ${'●'.repeat(v.n)}`); } },
+  label(r) { return `${ar(r.score)} نقطة`; },
+  bot(d, r) { const sh = [0, 1, 2].map(() => pick([0, 10, 10, 25, 25, 25, 50, 50, 100], r)), s = sh.reduce((a, b) => a + b, 0); return { final: { score: s, done: true, time: 20000 + r() * 8000, payload: { score: s } }, doneAt: 20000 + r() * 8000, prog: (ms) => { const n = Math.min(3, Math.floor(ms / 8000)); return { s: sh.slice(0, n).reduce((a, b) => a + b, 0), n }; } }; }
+};
+
+// ---------- الكف ----------
+// a cartoon face that gets sillier with every slap
+const slapLv = (total) => (total > 250 ? 4 : total > 200 ? 3 : total > 150 ? 2 : total > 80 ? 1 : 0);
+const slapFace = (lv0, size = 220, side = 1, flash = false) => {
+  const huge = lv0 >= 4, lv = Math.min(3, lv0);
+  const skin = huge ? '#FF7A66' : ['#FFD3A6', '#FFBE98', '#FFA486', '#FF8A72'][lv], sw = huge ? 46 : [0, 6, 14, 26][lv], L = huge ? sw : side < 0 ? sw : 0, R = huge ? sw : side > 0 ? sw : 0;
+  const eyeL = lv >= 2 ? `<path d="M64 92 l14 10 M78 92 l-14 10" stroke="#1A1433" stroke-width="5" stroke-linecap="round"/>` : `<ellipse cx="71" cy="94" rx="11" ry="${lv ? 8 : 12}" fill="#fff" stroke="#1A1433" stroke-width="4"/><circle cx="${71 + side * 3}" cy="96" r="5.5" fill="#1A1433"/>`;
+  const eyeR = lv >= 3 ? `<g class="spinE"><path d="M118 96 m-9 0 a9 9 0 1 0 18 0 a6 6 0 1 0 -12 0 a3 3 0 1 0 6 0" fill="none" stroke="#1A1433" stroke-width="3.5"/></g>` : `<ellipse cx="129" cy="94" rx="11" ry="${lv ? 8 : 12}" fill="#fff" stroke="#1A1433" stroke-width="4"/><circle cx="${129 + side * 3}" cy="96" r="5.5" fill="#1A1433"/>`;
+  const mouth = [`<path d="M80 148 q20 18 40 0" fill="#fff" stroke="#1A1433" stroke-width="5" stroke-linecap="round"/>`, `<path d="M80 152 q20 -6 40 2" fill="none" stroke="#1A1433" stroke-width="5" stroke-linecap="round"/>`, `<ellipse cx="100" cy="154" rx="16" ry="10" fill="#7A1F2B" stroke="#1A1433" stroke-width="4"/><rect x="94" y="144" width="12" height="7" fill="#fff"/>`, `<ellipse cx="100" cy="154" rx="17" ry="11" fill="#7A1F2B" stroke="#1A1433" stroke-width="4"/><path d="M100 158 q8 16 -2 20 q-8 -4 2 -20" fill="#FF6B8A" stroke="#1A1433" stroke-width="3"/>`][lv];
+  const hand = (x, op, rot) => `<g opacity="${op}" transform="translate(${x} 128) rotate(${rot})"><ellipse cx="0" cy="0" rx="17" ry="15" fill="#E2463E"/><path d="M-13 -12 v-16 M-4 -14 v-20 M6 -13 v-18 M15 -8 v-13" stroke="#E2463E" stroke-width="7" stroke-linecap="round"/></g>`;
+  const marks = lv ? hand(side > 0 ? 150 + R * 0.5 : 50 - L * 0.5, 0.25 + lv * 0.15, side * 14) : '';
+  const stars = lv >= 2 ? `<g class="sstars">${[0, 1, 2, 3, 4].slice(0, lv + 1).map((k) => `<text x="${48 + k * 26}" y="${26 + (k % 2) * 12}" font-size="20">⭐</text>`).join('')}</g>` : '';
+  const aid = lv >= 3 ? `<g transform="translate(${side > 0 ? 60 : 140} 60) rotate(30)"><rect x="-16" y="-6" width="32" height="12" rx="5" fill="#FFE0B2" stroke="#1A1433" stroke-width="2.5"/><circle cx="-4" cy="0" r="1.6" fill="#C9A27A"/><circle cx="4" cy="0" r="1.6" fill="#C9A27A"/></g>` : '';
+  const lumps = huge ? `<circle cx="${40 - L * 0.4}" cy="150" r="18" fill="#FF6A55" stroke="#1A1433" stroke-width="4"/><circle cx="${160 + R * 0.4}" cy="150" r="18" fill="#FF6A55" stroke="#1A1433" stroke-width="4"/><circle cx="100" cy="46" r="14" fill="#FF6A55" stroke="#1A1433" stroke-width="4"/>` : '';
+  return `<svg width="${size}" height="${size * 1.05}" viewBox="${huge ? '-24 -6 248 222' : '0 0 200 210'}" class="${flash ? 'slflash' : ''} ${huge ? 'slhuge' : ''}">${stars}
+    <ellipse cx="${28 - L}" cy="112" rx="14" ry="20" fill="${skin}" stroke="#1A1433" stroke-width="5"/><ellipse cx="${172 + R}" cy="112" rx="14" ry="20" fill="${skin}" stroke="#1A1433" stroke-width="5"/>
+    <path d="M100 38 C 152 38 ${168 + R} 78 ${168 + R} 120 C ${166 + R * 0.6} 172 136 198 100 198 C 64 198 ${34 - L * 0.6} 172 ${32 - L} 120 C ${32 - L} 78 48 38 100 38 Z" fill="${skin}" stroke="#1A1433" stroke-width="6"/>
+    <path d="M50 70 C 52 34 92 22 112 30 C 132 22 160 40 150 70 C 140 52 120 50 100 56 C 80 50 62 54 50 70 Z" fill="#5B3A1E" stroke="#1A1433" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M58 ${78 - lv * 2} q13 -8 26 0 M116 ${78 + lv * 2} q13 -8 26 0" fill="none" stroke="#1A1433" stroke-width="4.5" stroke-linecap="round"/>
+    ${eyeL}${eyeR}<path d="M100 104 q-8 18 2 22" fill="none" stroke="#1A1433" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="${56 - L * 0.6}" cy="132" rx="${12 + (side < 0 ? sw * 0.5 : 0)}" ry="8" fill="#FF6B6B" opacity="${0.25 + (side < 0 ? lv * 0.2 : 0)}"/><ellipse cx="${144 + R * 0.6}" cy="132" rx="${12 + (side > 0 ? sw * 0.5 : 0)}" ry="8" fill="#FF6B6B" opacity="${0.25 + (side > 0 ? lv * 0.2 : 0)}"/>
+    ${mouth}${marks}${aid}${lumps}</svg>`;
+};
+const G_SLAP = {
+  id: 'slap', name: 'الكف', cat: 'أكشن', dur: 30, mode: 'score',
+  line: 'المؤشر عالجنب بيطلع وبينزل بسرعة — اكبس على الوجه لما يكون فوق بالأحمر! القوة حسب مكان المؤشر لحظة الكبسة 💥 — 3 كفوف، والأقوى بيفوز',
+  demo() { return card(`<div style="display:flex;align-items:center;gap:30px">${slapFace(2, 220, 1)}<div style="width:44px;height:220px;border:5px solid #1A1433;border-radius:22px;background:linear-gradient(#FF5A5F,#FFD23F,#3DDC84);position:relative"><div style="position:absolute;left:-12px;right:-12px;top:20px;height:12px;background:#1A1433;border-radius:6px"></div></div></div>`); },
+  setup() { return {}; },
+  phone(el, data, api) {
+    el.innerHTML = `<div class="ph-card hud" style="display:flex;justify-content:space-between;align-items:center;padding:8px 16px;font-weight:800"><span class="rd" style="font-size:19px">الكف 1 من 3</span><span style="font-size:20px">قوة: <span class="sc" style="font-size:26px">0</span></span></div>
+      <div class="slbox" style="flex:1;min-height:0;display:flex;gap:10px;align-items:stretch">
+        <div class="slface" style="flex:1;display:flex;align-items:center;justify-content:center;touch-action:none;position:relative"></div>
+        <div class="slmeter"><div class="slfill"></div><div class="slmark"></div><div class="slzone"></div></div></div>
+      <div class="ph-card" style="padding:8px;text-align:center;font-size:19px;font-weight:800">اكبس على الوجه لما المؤشر يكون بالأحمر ⬆</div>`;
+    const face = $('.slface', el), fill = $('.slfill', el), mark = $('.slmark', el), rd = $('.rd', el), sc = $('.sc', el);
+    let n = 0, total = 0, busy = false, t0 = performance.now(), lastT = 0, side = 1;
+    // the meter speeds up with every slap
+    const per = () => [640, 540, 450][Math.min(2, n)];
+    const meter = (t) => { const u = ((t - t0) / per()) % 2; return u < 1 ? u : 2 - u; };
+    const draw = (fl) => { face.innerHTML = slapFace(slapLv(total), Math.min(face.clientWidth, face.clientHeight / 1.05) * 0.95 || 220, side, fl); };
+    requestAnimationFrame(() => draw());
+    const stop = rafLoop(() => { const m = busy ? mark._v || 0 : meter(performance.now()); mark.style.bottom = `calc(${m * 100}% - 6px)`; fill.style.height = m * 100 + '%'; });
+    face.addEventListener('pointerdown', (e) => {
+      if (busy || n >= 3) return; e.preventDefault();
+      const m = meter(performance.now()); mark._v = m;
+      const r = face.getBoundingClientRect(); side = e.clientX - r.left > r.width / 2 ? 1 : -1;
+      const p = Math.round(m * m * 100); total += p; n++; busy = true; lastT = api.now(); sc.textContent = total; api.prog({ n, t: total });
+      AU.play(p >= 60 ? 'slapbig' : 'slap'); face.classList.remove('slapped'); void face.offsetWidth; face.classList.add('slapped'); draw(true);
+      face.insertAdjacentHTML('beforeend', `<div class="slhand ${side > 0 ? 'r' : 'l'}">🖐️</div><div class="slpop">${p >= 85 ? 'طاااخ! ' : p >= 60 ? 'طاخ! ' : ''}${p}</div>`);
+      setTimeout(() => { busy = false; t0 = performance.now(); $$('.slpop,.slhand', face).forEach((x) => x.remove()); draw(); if (n >= 3) { rd.textContent = 'خلصت! 😂'; api.finish(); } else rd.textContent = `الكف ${n + 1} من 3`; }, 1150);
+    });
+    return { result() { return { score: total, payload: { total, n }, time: lastT || 99999 }; }, stop() { stop(); } };
+  },
+  tv: {
+    start(stage, d, ctx) { this.ctx = ctx; this.el = {}; const ps = ctx.players, cols = Math.min(6, ps.length); stage.innerHTML = `<div style="position:absolute;inset:118px 40px 134px;display:grid;grid-template-columns:repeat(${cols},1fr);gap:12px;align-content:center">${ps.map((p) => `<div class="card slc" data-pid="${p.pid}" style="padding:6px;display:flex;flex-direction:column;align-items:center"><div class="sf">${slapFace(0, ps.length > 6 ? 120 : 160)}</div><div style="font-size:19px;font-weight:800">${esc(p.name)} · <span class="st">0</span></div></div>`).join('')}</div>`; ps.forEach((p) => { this.el[p.pid] = $(`.slc[data-pid="${p.pid}"]`, stage); ctx.setChip(p.pid, '🖐️ 0'); }); },
+    prog(pid, v) { const e = this.el[pid]; if (!e || !v || typeof v !== 'object') return; $('.sf', e).innerHTML = slapFace(slapLv(v.t), this.ctx.players.length > 6 ? 120 : 160, v.n % 2 ? 1 : -1); $('.st', e).textContent = v.t; e.classList.remove('slapped'); void e.offsetWidth; e.classList.add('slapped'); AU.play('slap'); this.ctx.setChip(pid, `🖐️ ${v.t}`); }
+  },
+  label(r) { return `قوة ${ar(r.score)}`; },
+  bot(d, r) { const ks = [0, 1, 2].map(() => { const m = clamp(0.3 + r() * 0.7, 0, 1); return Math.round(m * m * 100); }), s = ks.reduce((a, b) => a + b, 0); return { final: { score: s, done: true, time: 15000 + r() * 10000, payload: { total: s, n: 3 } }, doneAt: 15000 + r() * 10000, prog: (ms) => { const n = Math.min(3, Math.floor(ms / 6000)); return n ? { n, t: ks.slice(0, n).reduce((a, b) => a + b, 0) } : undefined; } }; }
+};
+
+// ---------- الجول ----------
+// a far-away goal in perspective; target boards hang in it, move to new spots every shot, and shatter when hit
+const GOAL = { x: 52, y: 76, w: 226, h: 100 };
+const GOAL_PTS = [100, 100, 50, 50, 25, 25];
+function goalSpots(r, n) { const out = []; let t = 0; while (out.length < n && t++ < 400) { const p = { x: 0.1 + r() * 0.8, y: 0.16 + r() * 0.7 }; if (out.every((q) => Math.hypot((q.x - p.x) * GOAL.w, (q.y - p.y) * GOAL.h) > 34)) out.push(p); } while (out.length < n) out.push({ x: r(), y: 0.5 }); return out; }
+const goalTR = (p) => (p === 100 ? 10 : p === 50 ? 13 : 16);
+const G_GOAL = {
+  id: 'goal', name: 'الجول', cat: 'أكشن', dur: 40, mode: 'score',
+  line: 'اسحب من الطابة باتجاه المرمى — الاتجاه لوين بتروح، وطول السحبة قديش بتعلى. صيب اللوحات: الحمرا 100! كل لوحة بتصيبها بتنكسر، والباقي بيغيّروا مكانهم كل شوطة. 5 شوطات، وبعد ثاني شوطة بيطلع حارس 🧤',
+  demo() { return card(`<div style="width:360px;height:300px;border-radius:20px;overflow:hidden;background:linear-gradient(#2B2150 0 22%,#3E9B4F 22%)">${goalSvg([{ x: 0.15, y: 0.3, p: 100 }, { x: 0.82, y: 0.6, p: 50 }, { x: 0.5, y: 0.35, p: 25 }], 360, 300, true)}</div>`); },
+  setup(r) { return { seed: Math.floor(r() * 1e9), ph: r() * 6 }; },
+  phone(el, data, api) {
+    el.innerHTML = `<div class="ph-card hud" style="display:flex;justify-content:space-between;align-items:center;padding:8px 16px;font-weight:800"><span class="rd" style="font-size:19px">الشوطة 1 من 5</span><span style="font-size:20px">نقاط: <span class="sc" style="font-size:26px">0</span></span></div>
+      <div class="glbox" style="flex:1;min-height:0;display:flex;touch-action:none;background:#2E7D3E;border-radius:22px"></div>`;
+    const box = $('.glbox', el), rd = $('.rd', el), sc = $('.sc', el);
+    const W = 330, H = 500, { c, at } = fitCanvas(box, W, H), rr = mulberry(api.practice ? 4 : data.seed);
+    const BX = W / 2, BY = H - 62; let shot = 0, ball = null, score = 0, msg = null, lastT = 0, done = false, shards = [];
+    let tg = GOAL_PTS.map((p) => ({ p, alive: true }));
+    const relocate = () => { const live = tg.filter((t) => t.alive), sp = goalSpots(rr, live.length); live.forEach((t, k) => { t.x = sp[k].x; t.y = sp[k].y; t.pop = performance.now(); }); };
+    relocate();
+    const kx = (t) => GOAL.x + GOAL.w / 2 + Math.sin(t / 650 + data.ph) * (GOAL.w / 2 - 22) * Math.min(1, 0.6 + shot * 0.12);
+    flicker(box, at, ({ dx, dy }) => {
+      if (dy > -30) return;
+      const tx = BX + (dx / -dy) * 150, h = clamp((-dy - 60) / 300, 0, 1.3), ty = GOAL.y + GOAL.h - h * GOAL.h;
+      ball = { t0: performance.now(), tx, ty, spin: dx / 40 }; AU.play('kick');
+    }, () => !ball && !done);
+    const crowd = Array.from({ length: 44 }, (_, i) => ({ x: (i * 7.6) % W, y: 8 + ((i * 37) % 30), c: ['#FF5A5F', '#3A86FF', '#FFD23F', '#fff', '#3DDC84'][i % 5] }));
+    const stop = rafLoop((dt, now) => {
+      const keeper = shot >= 2; const kX = keeper ? kx(now) : -999;
+      // stand + crowd
+      const sky = c.createLinearGradient(0, 0, 0, 70); sky.addColorStop(0, '#1A1433'); sky.addColorStop(1, '#3B2C7A'); c.fillStyle = sky; c.fillRect(0, 0, W, 70);
+      crowd.forEach((p, k) => { c.fillStyle = p.c; c.beginPath(); c.arc(p.x + 4, p.y + 14 + Math.sin(now / 200 + k) * (msg && now < msg.until && msg.big ? 3 : 0.6), 4, 0, Math.PI * 2); c.fill(); });
+      c.fillStyle = '#5a4a9a'; c.fillRect(0, 56, W, 14);
+      // pitch in perspective
+      const g = c.createLinearGradient(0, 70, 0, H); g.addColorStop(0, '#3FA350'); g.addColorStop(1, '#2E7D3E'); c.fillStyle = g; c.fillRect(0, 70, W, H - 70);
+      for (let i = 0; i < 9; i++) { const y0 = 70 + Math.pow(i / 9, 1.6) * (H - 70), y1 = 70 + Math.pow((i + 1) / 9, 1.6) * (H - 70); if (i % 2) { c.fillStyle = 'rgba(255,255,255,.06)'; c.fillRect(0, y0, W, y1 - y0); } }
+      c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(GOAL.x - 46, GOAL.y + GOAL.h + 2); c.lineTo(GOAL.x + GOAL.w + 46, GOAL.y + GOAL.h + 2); c.lineTo(GOAL.x + GOAL.w + 110, GOAL.y + GOAL.h + 70); c.lineTo(GOAL.x - 110, GOAL.y + GOAL.h + 70); c.closePath(); c.stroke();
+      c.beginPath(); c.arc(BX, BY + 6, 3, 0, Math.PI * 2); c.fillStyle = '#fff'; c.fill();
+      // goal: net, boards, posts
+      c.fillStyle = 'rgba(255,255,255,.14)'; c.fillRect(GOAL.x, GOAL.y, GOAL.w, GOAL.h);
+      c.strokeStyle = 'rgba(255,255,255,.32)'; c.lineWidth = 1; for (let x = GOAL.x; x <= GOAL.x + GOAL.w; x += 9) { c.beginPath(); c.moveTo(x, GOAL.y); c.lineTo(x, GOAL.y + GOAL.h); c.stroke(); } for (let y = GOAL.y; y <= GOAL.y + GOAL.h; y += 9) { c.beginPath(); c.moveTo(GOAL.x, y); c.lineTo(GOAL.x + GOAL.w, y); c.stroke(); }
+      tg.forEach((t) => { if (!t.alive) return; const x = GOAL.x + t.x * GOAL.w, y = GOAL.y + t.y * GOAL.h, r = goalTR(t.p) * clamp((now - (t.pop || 0)) / 250, 0.05, 1); const cols = t.p === 100 ? ['#FF5A5F', '#fff'] : t.p === 50 ? ['#FFD23F', '#fff'] : ['#3A86FF', '#fff']; for (let k = 3; k >= 1; k--) { c.beginPath(); c.arc(x, y, (r * k) / 3, 0, Math.PI * 2); c.fillStyle = cols[k % 2]; c.fill(); } c.lineWidth = 2.5; c.strokeStyle = INK; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.stroke(); c.fillStyle = INK; c.font = '800 9px sans-serif'; c.textAlign = 'center'; c.fillText(t.p, x, y - r - 3); });
+      shards = shards.filter((sh) => now - sh.t0 < 900); shards.forEach((sh) => { const u = (now - sh.t0) / 1000; c.save(); c.translate(sh.x + sh.vx * u, sh.y + sh.vy * u + 300 * u * u); c.rotate(sh.r + u * 8); c.fillStyle = sh.c; c.globalAlpha = 1 - u; c.fillRect(-4, -4, 8, 6); c.restore(); });
+      c.strokeStyle = '#fff'; c.lineWidth = 6; c.lineCap = 'round'; c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowOffsetY = 3; c.beginPath(); c.moveTo(GOAL.x, GOAL.y + GOAL.h); c.lineTo(GOAL.x, GOAL.y); c.lineTo(GOAL.x + GOAL.w, GOAL.y); c.lineTo(GOAL.x + GOAL.w, GOAL.y + GOAL.h); c.stroke(); c.shadowColor = 'transparent';
+      if (keeper) { const ky = GOAL.y + GOAL.h; c.fillStyle = '#FF9F1C'; rrect(c, kX - 13, ky - 40, 26, 40, 8); c.fill(); c.lineWidth = 2.5; c.strokeStyle = INK; c.stroke(); c.beginPath(); c.arc(kX, ky - 48, 9, 0, Math.PI * 2); c.fillStyle = '#FFD9A8'; c.fill(); c.stroke(); c.font = '13px sans-serif'; c.fillText('🧤', kX - 20, ky - 30); c.fillText('🧤', kX + 20, ky - 30); }
+      // ball
+      let bx = BX, by = BY, bs = 1, rot = 0;
+      if (ball) {
+        const T = 820, u = (now - ball.t0) / T; rot = (now - ball.t0) / 60;
+        if (u < 1) { const e = 1 - Math.pow(1 - u, 1.6); bx = lerp(BX, ball.tx, e) + Math.sin(u * Math.PI) * ball.spin * 6; by = lerp(BY, ball.ty, e) - 120 * Math.sin(Math.PI * u); bs = lerp(1, 0.32, e); }
+        else {
+          if (!ball.res) {
+            const inGoal = ball.tx > GOAL.x + 4 && ball.tx < GOAL.x + GOAL.w - 4 && ball.ty > GOAL.y + 4 && ball.ty < GOAL.y + GOAL.h;
+            const saved = keeper && inGoal && Math.abs(ball.tx - kX) < 26 && ball.ty > GOAL.y + GOAL.h - 58;
+            let p = 0, hit = null;
+            if (inGoal && !saved) { for (const t of tg) if (t.alive && Math.hypot(ball.tx - (GOAL.x + t.x * GOAL.w), ball.ty - (GOAL.y + t.y * GOAL.h)) < goalTR(t.p) + 4 && (!hit || t.p > hit.p)) hit = t; p = hit ? hit.p : 5; }
+            if (hit) { hit.alive = false; const hx = GOAL.x + hit.x * GOAL.w, hy = GOAL.y + hit.y * GOAL.h; for (let k = 0; k < 14; k++) shards.push({ x: hx, y: hy, vx: (Math.random() - 0.5) * 220, vy: -Math.random() * 160, r: Math.random() * 6, c: hit.p === 100 ? '#FF5A5F' : hit.p === 50 ? '#FFD23F' : '#3A86FF', t0: now }); AU.play('crash'); }
+            score += p; shot++; lastT = api.now(); sc.textContent = score; api.prog({ s: score, n: shot }); ball.res = saved ? 'saved' : inGoal ? 'in' : 'out';
+            msg = { t: saved ? 'صدّها! 🧤' : !inGoal ? 'برا! 0' : hit ? `💥 +${p}` : `جول +${p}`, col: p >= 50 ? '#3DDC84' : p ? '#FFD23F' : '#FF5A5F', until: now + 1100, big: inGoal && !saved }; AU.play(p >= 50 ? 'cheer' : p ? 'good' : 'bad');
+            setTimeout(() => { ball = null; if (shot >= 5) { done = true; rd.textContent = 'خلصت!'; api.finish(); } else { rd.textContent = `الشوطة ${shot + 1} من 5`; relocate(); } }, 1150);
+          }
+          bx = ball.tx; by = ball.ty + (ball.res === 'in' ? 4 : ball.res === 'saved' ? 22 : -6); bs = 0.32;
+        }
+      }
+      if (!done) {
+        const r = 17 * bs; c.beginPath(); c.ellipse(bx, (ball ? lerp(BY, GOAL.y + GOAL.h, Math.min(1, (now - ball.t0) / 820)) : BY) + r * 0.9, r, r * 0.3, 0, 0, Math.PI * 2); c.fillStyle = 'rgba(0,0,0,.25)'; c.fill();
+        c.save(); c.translate(bx, by); c.rotate(rot); c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fillStyle = '#fff'; c.fill(); c.lineWidth = Math.max(1.5, 3 * bs); c.strokeStyle = INK; c.stroke();
+        for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; c.beginPath(); c.arc(Math.cos(a) * r * 0.62, Math.sin(a) * r * 0.62, r * 0.22, 0, Math.PI * 2); c.fillStyle = INK; c.fill(); } c.beginPath(); c.arc(0, 0, r * 0.28, 0, Math.PI * 2); c.fill(); c.restore();
+      }
+      if (!ball && !done) { c.fillStyle = 'rgba(255,255,255,.85)'; c.font = '800 17px sans-serif'; c.textAlign = 'center'; c.fillText('اسحب من الطابة للمرمى ☝', W / 2, H - 14); }
+      bigMsg(c, msg, W / 2, 250, now);
+    });
+    return { result() { return { score, payload: { score }, time: lastT || 99999 }; }, stop() { stop(); } };
+  },
+  tv: { start(stage, d, ctx) { this.ctx = ctx; stage.innerHTML = centerBox(G_GOAL.demo()); ctx.players.forEach((p) => ctx.setChip(p.pid, '⚽ 0')); }, prog(pid, v) { if (v && typeof v === 'object') this.ctx.setChip(pid, `⚽ ${ar(v.s)}`); } },
+  label(r) { return `${ar(r.score)} نقطة`; },
+  bot(d, r) { const sh = [0, 1, 2, 3, 4].map(() => pick([0, 0, 5, 5, 25, 25, 50, 100], r)), s = sh.reduce((a, b) => a + b, 0); return { final: { score: s, done: true, time: 25000 + r() * 8000, payload: { score: s } }, doneAt: 25000 + r() * 8000, prog: (ms) => { const n = Math.min(5, Math.floor(ms / 5500)); return { s: sh.slice(0, n).reduce((a, b) => a + b, 0), n }; } }; }
+};
+function goalSvg(ts, w, h, keeper) {
+  const k = w / 330, G = { x: GOAL.x * k, y: GOAL.y * k + 6, w: GOAL.w * k, h: GOAL.h * k };
+  const net = Array.from({ length: 22 }, (_, i) => `<line x1="${G.x + (i * G.w) / 21}" y1="${G.y}" x2="${G.x + (i * G.w) / 21}" y2="${G.y + G.h}" stroke="rgba(255,255,255,.3)"/>`).join('') + Array.from({ length: 10 }, (_, i) => `<line x1="${G.x}" y1="${G.y + (i * G.h) / 9}" x2="${G.x + G.w}" y2="${G.y + (i * G.h) / 9}" stroke="rgba(255,255,255,.3)"/>`).join('');
+  const tg = ts.map((t) => { const x = G.x + t.x * G.w, y = G.y + t.y * G.h, r = goalTR(t.p) * k * 1.2, c = t.p === 100 ? '#FF5A5F' : t.p === 50 ? '#FFD23F' : '#3A86FF'; return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#1A1433" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="${r * 0.6}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${r * 0.3}" fill="${c}"/>`; }).join('');
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect x="${G.x}" y="${G.y}" width="${G.w}" height="${G.h}" fill="rgba(255,255,255,.15)"/>${net}${tg}<path d="M${G.x} ${G.y + G.h} V${G.y} H${G.x + G.w} V${G.y + G.h}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>${keeper ? `<rect x="${G.x + G.w * 0.6}" y="${G.y + G.h - 44}" width="28" height="44" rx="8" fill="#FF9F1C" stroke="#1A1433" stroke-width="3"/><circle cx="${G.x + G.w * 0.6 + 14}" cy="${G.y + G.h - 52}" r="10" fill="#FFD9A8" stroke="#1A1433" stroke-width="3"/>` : ''}<circle cx="${w / 2}" cy="${h - 40}" r="16" fill="#fff" stroke="#1A1433" stroke-width="3"/><path d="M${w / 2} ${h - 58} Q ${w / 2 - 40} ${h - 140} ${G.x + 0.15 * G.w} ${G.y + 0.3 * G.h}" fill="none" stroke="#FFD23F" stroke-width="4" stroke-dasharray="8 7"/></svg>`;
+}
+
+// ---------- الأسهم ----------
+const DART_R = [{ r: 12, p: 50 }, { r: 26, p: 25 }, { r: 50, p: 20 }, { r: 76, p: 15 }, { r: 102, p: 10 }, { r: 128, p: 5 }];
+const dartPts = (d) => { for (const k of DART_R) if (d <= k.r) return k.p; return 0; };
+const G_DARTS = {
+  id: 'darts', name: 'الأسهم', cat: 'دقة وتوقيت', dur: 40, mode: 'score',
+  line: 'حط إصبعك فبيطلع مؤشر تصويب بيرجف — حرّكه للنص وفلّت ليطير السهم. كل ما طوّلت وإنت ماسك الرجفة بتزيد! 6 أسهم، والنص 50',
+  demo() { return card(dartSvg(260, [[12, -20], [-40, 30]])); },
+  setup(r) { return { seed: Math.floor(r() * 1e9) }; },
+  phone(el, data, api) {
+    el.innerHTML = `<div class="ph-card hud" style="display:flex;justify-content:space-between;align-items:center;padding:8px 16px;font-weight:800"><span class="rd" style="font-size:19px">السهم 1 من 6</span><span style="font-size:20px">نقاط: <span class="sc" style="font-size:26px">0</span></span></div>
+      <div class="dbox" style="flex:1;min-height:0;display:flex;touch-action:none;background:#2B2150;border-radius:22px"></div>`;
+    const box = $('.dbox', el), rd = $('.rd', el), sc = $('.sc', el);
+    const W = 330, H = 420, CX = W / 2, CY = 190, { c, at } = fitCanvas(box, W, H);
+    let n = 0, score = 0, aim = null, held = 0, darts = [], msg = null, lastT = 0, fly = null, done = false;
+    const r2 = mulberry(api.practice ? 5 : data.seed);
+    const ph = [r2() * 6, r2() * 6, r2() * 6, r2() * 6];
+    const sway = (t, k) => { const a = 6 + k * 26 + Math.max(0, k - 1.3) * 30; return [Math.sin(t / 310 + ph[0]) * a * 0.6 + Math.sin(t / 170 + ph[1]) * a * 0.4, Math.cos(t / 270 + ph[2]) * a * 0.6 + Math.sin(t / 210 + ph[3]) * a * 0.4]; };
+    box.addEventListener('pointerdown', (e) => { e.preventDefault(); if (fly || done) return; const p = at(e); aim = { x: p.x, y: p.y - 60 }; held = performance.now(); try { box.setPointerCapture(e.pointerId); } catch (er) {} });
+    box.addEventListener('pointermove', (e) => { if (!aim) return; const p = at(e); aim = { x: p.x, y: p.y - 60 }; });
+    const release = () => {
+      if (!aim || fly) return; const k = (performance.now() - held) / 1000, [sx, sy] = sway(performance.now(), k); const x = aim.x + sx, y = aim.y + sy; aim = null;
+      fly = { x, y, t0: performance.now() }; AU.play('whoosh');
+      setTimeout(() => {
+        const p = dartPts(Math.hypot(x - CX, y - CY)); darts.push({ x, y }); score += p; n++; fly = null; lastT = api.now(); sc.textContent = score; api.prog({ s: score, n });
+        msg = { t: p === 50 ? 'بولز آي! 🎯 50' : p ? `+${p}` : 'برا!', col: p >= 25 ? '#3DDC84' : p ? '#FFD23F' : '#FF5A5F', until: performance.now() + 800 }; AU.play(p >= 25 ? 'coin' : p ? 'tock' : 'bad');
+        if (n >= 6) { done = true; rd.textContent = 'خلصت!'; api.finish(); } else rd.textContent = `السهم ${n + 1} من 6`;
+      }, 260);
+    };
+    box.addEventListener('pointerup', release); box.addEventListener('pointercancel', () => (aim = null));
+    const stop = rafLoop((dt, now) => {
+      c.fillStyle = '#2B2150'; c.fillRect(0, 0, W, H);
+      const cols = ['#FF5A5F', '#3DDC84', '#F4E9D0', '#1A1433', '#F4E9D0', '#1A1433'];
+      for (let i = DART_R.length - 1; i >= 0; i--) { c.beginPath(); c.arc(CX, CY, DART_R[i].r, 0, Math.PI * 2); c.fillStyle = cols[i]; c.fill(); c.lineWidth = 2; c.strokeStyle = '#8B7A55'; c.stroke(); }
+      c.beginPath(); c.arc(CX, CY, 134, 0, Math.PI * 2); c.lineWidth = 9; c.strokeStyle = '#5B3A1E'; c.stroke();
+      DART_R.slice(2).forEach((k, i) => { c.fillStyle = i % 2 ? '#F4E9D0' : '#1A1433'; c.font = '800 12px sans-serif'; c.textAlign = 'center'; c.fillText(k.p, CX, CY - k.r + 15); });
+      const dart = (x, y, s = 1) => { c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = '#FFD23F'; c.beginPath(); c.moveTo(0, 0); c.lineTo(10, 18); c.lineTo(-4, 14); c.closePath(); c.fill(); c.strokeStyle = INK; c.lineWidth = 2; c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(14, 30); c.strokeStyle = '#ccc'; c.lineWidth = 3; c.stroke(); c.fillStyle = api.me.color; c.beginPath(); c.moveTo(12, 26); c.lineTo(24, 30); c.lineTo(18, 40); c.closePath(); c.fill(); c.stroke(); c.restore(); };
+      darts.forEach((d) => dart(d.x, d.y));
+      if (fly) { const u = Math.min(1, (now - fly.t0) / 260); dart(lerp(CX + 40, fly.x, u), lerp(H - 20, fly.y, u), 2.2 - u * 1.2); }
+      if (aim) { const k = (now - held) / 1000, [sx, sy] = sway(now, k), x = aim.x + sx, y = aim.y + sy; c.strokeStyle = k > 1.3 ? '#FF5A5F' : '#fff'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, 13, 0, Math.PI * 2); c.moveTo(x - 22, y); c.lineTo(x + 22, y); c.moveTo(x, y - 22); c.lineTo(x, y + 22); c.stroke(); }
+      if (!aim && !fly && !done) { c.fillStyle = 'rgba(255,255,255,.75)'; c.font = '800 17px sans-serif'; c.textAlign = 'center'; c.fillText('حط إصبعك، صوّب، وفلّت', W / 2, H - 22); }
+      bigMsg(c, msg, W / 2, 380, now);
+    });
+    return { result() { return { score, payload: { score }, time: lastT || 99999 }; }, stop() { stop(); } };
+  },
+  tv: { start(stage, d, ctx) { this.ctx = ctx; stage.innerHTML = centerBox(G_DARTS.demo()); ctx.players.forEach((p) => ctx.setChip(p.pid, '🎯 0')); }, prog(pid, v) { if (v && typeof v === 'object') this.ctx.setChip(pid, `🎯 ${ar(v.s)}`); } },
+  label(r) { return `${ar(r.score)} نقطة`; },
+  bot(d, r) { const sh = Array.from({ length: 6 }, () => pick([5, 10, 10, 15, 15, 20, 20, 25, 50, 0], r)), s = sh.reduce((a, b) => a + b, 0); return { final: { score: s, done: true, time: 26000 + r() * 10000, payload: { score: s } }, doneAt: 26000 + r() * 10000, prog: (ms) => { const n = Math.min(6, Math.floor(ms / 5000)); return { s: sh.slice(0, n).reduce((a, b) => a + b, 0), n }; } }; }
+};
+function dartSvg(size, hits) { const s = size / 280, cols = ['#FF5A5F', '#3DDC84', '#F4E9D0', '#1A1433', '#F4E9D0', '#1A1433']; return `<svg width="${size}" height="${size}" viewBox="-140 -140 280 280"><circle r="136" fill="none" stroke="#5B3A1E" stroke-width="10"/>${DART_R.slice().reverse().map((k, i) => `<circle r="${k.r}" fill="${cols[DART_R.length - 1 - i]}" stroke="#8B7A55" stroke-width="2"/>`).join('')}${hits.map(([x, y]) => `<g transform="translate(${x} ${y})"><path d="M0 0 L14 30" stroke="#ccc" stroke-width="4"/><path d="M12 26 L24 30 L18 40 Z" fill="#3A86FF" stroke="#1A1433" stroke-width="2"/></g>`).join('')}</svg>`; }
+
+GAMES.push(G_WORD, G_WHEEL, G_PUCK, G_SLAP, G_GOAL, G_DARTS);
+
 // ================= reveal rounds (secret choice → reveal → elimination) =================
 // Each: id, name, line, demo()
 //   params(n)                         -> board for this round (n = players still alive)
@@ -4650,12 +5081,385 @@ const R_SPIN = {
 
 REVEALS.push(R_TILES, R_SUMO, R_SPIN);
 
-// which games this build plays: the regular set, only the new batch (for trying them out), or everything
-const NEW_GAMES = ['hoop', 'tf', 'shadow', 'sort', 'balance', 'mirror', 'thief'], NEW_REVEALS = ['tiles', 'sumo', 'spin'];
+
+// ================= live reveal rounds (batch 5) =================
+// shared bits for real-time rounds
+const liveTv = (api) => { const v = api.tvNow(); return v == null ? performance.now() : v; };
+const liveBatcher = (alive, onOut, onSafe, keepOne) => {
+  // hits are settled in small batches so near-simultaneous falls count together; never knock out everyone left
+  const pend = [], batches = [];
+  return {
+    hit(pid) { if (alive.has(pid) && !pend.some((x) => x.pid === pid)) pend.push({ pid, at: performance.now() }); },
+    tick() {
+      if (!pend.length || performance.now() - pend[0].at < 300) return;
+      const b = [...new Set(pend.splice(0).map((x) => x.pid))].filter((pid) => alive.has(pid)); if (!b.length) return;
+      const pool = keepOne ? keepOne() : alive;
+      if (b.length >= pool.size && pool.size > 0) { onSafe(b); return; }
+      b.forEach((pid) => alive.delete(pid)); batches.push(b); onOut(b);
+    },
+    batches
+  };
+};
+const outFx = (tok, p, size) => { if (!tok) return; tok.innerHTML = `<div class="tj">${pBean(p, size, 'dead')}</div>`; void tok.offsetWidth; tok.classList.add('fall'); tok.style.transition = 'opacity .5s'; setTimeout(() => (tok.style.opacity = 0), 1000); };
+const dimMini = (pid) => { const m = document.querySelector(`.mini[data-pid="${pid}"]`); if (m) m.classList.add('dead'); };
+
+// ---------- الكراسي الموسيقية ----------
+const R_MUSIC = {
+  id: 'music', name: 'الكراسي الموسيقية', live: true, maxRounds: 1, pickTime: 200, livePhase: 'اسمعوا الموسيقى...',
+  line: 'الموسيقى شغّالة — أول ما توقف اكبس الزر بسرعة! آخر واحد بيكبس بيطلع، واللي بيكبس قبل ما توقف كمان بيطلع 😅 لحد ما يضل واحد',
+  demo() { return `<div style="display:flex;align-items:center;gap:30px"><div style="font-size:120px">🎵</div><div class="pbtn" style="width:220px;height:220px;border-radius:50%;background:#FF5A5F;color:#fff;font-size:44px;display:flex;align-items:center;justify-content:center">اكبس!</div></div>`; },
+  complete: () => false, fallback() { return {}; }, bot() { return {}; }, board() {},
+  params() { return { live: true }; },
+  phone(el, prm, api) {
+    el.innerHTML = `<div class="ph-card" style="padding:8px;text-align:center;font-size:22px;font-weight:800"><span class="hd">🎵 استنى الموسيقى توقف...</span></div>
+      <div style="flex:1;display:flex;align-items:center;justify-content:center"><button class="mbig wait">🎵</button></div>`;
+    const hd = $('.hd', el), b = $('.mbig', el);
+    let round = 0, stopL = Infinity, tapped = true, state = 'play', tmr = 0;
+    const setWait = () => { b.className = 'mbig wait'; b.textContent = '🎵'; };
+    b.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); if (state !== 'play' || tapped) return; tapped = true;
+      const now = performance.now();
+      if (now < stopL) { api.live({ k: 'tap', early: true, round }); hd.textContent = 'بكّرت! 😬'; b.className = 'mbig bad'; b.textContent = '😬'; AU.play('bad'); }
+      else { const rt = Math.round(now - stopL); api.live({ k: 'tap', rt, round }); hd.textContent = `${rt} ms ⚡`; b.className = 'mbig done'; b.textContent = '✓'; AU.play('click'); }
+    });
+    api.onLive((m) => {
+      if (m.k === 'round') { round = m.round; tapped = false; stopL = Infinity; clearTimeout(tmr); if (state === 'play') { setWait(); hd.textContent = '🎵 استنى الموسيقى توقف...'; } }
+      else if (m.k === 'stop') { const l = api.local(m.at); stopL = l == null ? performance.now() : l; clearTimeout(tmr); tmr = setTimeout(() => { if (state === 'play' && !tapped) { b.className = 'mbig go'; b.textContent = 'اكبس!'; hd.textContent = 'هلأ!!'; } }, Math.max(0, stopL - performance.now())); }
+      else if (m.k === 'out') { state = 'out'; hd.textContent = 'طلعت 👋'; b.className = 'mbig bad'; b.textContent = '👋'; }
+      else if (m.k === 'safe') { hd.textContent = 'نجيت! كمّل'; }
+      else if (m.k === 'win') { state = 'won'; hd.textContent = 'فزت! 🏆'; b.className = 'mbig done'; b.textContent = '🏆'; }
+    });
+    return () => clearTimeout(tmr);
+  },
+  async live(board, prm, al, H) {
+    const S = 600, size = al.length > 8 ? 70 : 86, alive = new Set(al.map((p) => p.pid)), batches = [];
+    board.innerHTML = `<div class="musb" style="position:relative;width:${S + 160}px;height:${S}px"><div class="mnotes">🎵 🎶 🎵</div><div class="mstat"></div>${al.map((p) => beanAt(p, size)).join('')}</div>`;
+    const tok = {}, st = $('.mstat', board), notes = $('.mnotes', board), P = Object.fromEntries(al.map((p) => [p.pid, p]));
+    const place = () => { const ids = al.filter((p) => alive.has(p.pid)).map((p) => p.pid); ids.forEach((pid, k) => { const a = -Math.PI / 2 + (k * 2 * Math.PI) / ids.length, t = tok[pid]; setTok(t, (S + 160) / 2 + Math.cos(a) * 230, S / 2 + 30 + Math.sin(a) * 200, size); }); };
+    al.forEach((p) => (tok[p.pid] = $(`.tok[data-pid="${p.pid}"]`, board))); place();
+    const rr = mulberry((Math.random() * 1e9) | 0);
+    let round = 0;
+    while (alive.size > 1 && round < 30) {
+      round++; const taps = {};
+      H.rv.onLive = (pid, m) => { if (alive.has(pid) && m.round === round && !(pid in taps)) taps[pid] = m.early ? -1 : m.rt; };
+      [...alive].forEach((pid) => H.send(pid, { t: 'live', k: 'round', round }));
+      board.classList.add('dancing'); notes.style.opacity = 1; st.textContent = ''; Music.play('game'); H.phase('🎵 الموسيقى شغّالة...');
+      const wait = 2800 + rr() * 5200, early = {};
+      al.forEach((p) => { if (p.bot && alive.has(p.pid) && rr() < 0.04) early[p.pid] = 1200 + rr() * (wait - 1400); });
+      const t0 = performance.now();
+      while (performance.now() - t0 < wait) { Object.entries(early).forEach(([pid, at]) => { if (performance.now() - t0 > at && !(pid in taps)) taps[pid] = -1; }); await sleep(60); }
+      const stopAt = performance.now() + 450;
+      [...alive].forEach((pid) => H.send(pid, { t: 'live', k: 'stop', at: stopAt }));
+      await sleep(450); Music.stop(); AU.play('tock'); board.classList.remove('dancing'); notes.style.opacity = 0.15; st.textContent = 'هلأ!!'; H.phase('اكبسوا!!');
+      al.forEach((p) => { if (p.bot && alive.has(p.pid) && !(p.pid in taps)) { const rt = 230 + rr() * 520 + (rr() < 0.12 ? 500 : 0); setTimeout(() => { if (!(p.pid in taps)) taps[p.pid] = Math.round(rt); }, rt); } });
+      const t1 = performance.now();
+      while (performance.now() - t1 < 3200 && [...alive].some((pid) => !(pid in taps))) await sleep(50);
+      await sleep(250);
+      // show everyone's time
+      [...alive].forEach((pid) => { const v = taps[pid]; tok[pid].insertAdjacentHTML('beforeend', `<div class="rtl ${v === -1 ? 'bad' : v == null ? 'bad' : ''}">${v === -1 ? 'بكّر!' : v == null ? '—' : v + 'ms'}</div>`); });
+      const ids = [...alive], bad = ids.filter((pid) => taps[pid] === -1 || taps[pid] == null);
+      let out = bad.length ? bad : [ids.sort((a, b) => taps[b] - taps[a])[0]];
+      await sleep(1300);
+      if (out.length >= alive.size) { TV.banner('كلكم غلطتوا — نعيدها! 😅', 1400, '#FFD23F'); out.forEach((pid) => H.send(pid, { t: 'live', k: 'safe' })); }
+      else {
+        out.forEach((pid) => { alive.delete(pid); outFx(tok[pid], P[pid], size); H.send(pid, { t: 'live', k: 'out' }); dimMini(pid); });
+        batches.push(out); AU.play('boom'); TV.banner(`طلع: ${out.map((pid) => P[pid].name).join('، ')}`, 1500, '#FF5A5F');
+      }
+      await sleep(1500); $$('.rtl', board).forEach((x) => x.remove()); place(); await sleep(600);
+    }
+    H.rv.onLive = null; Music.play('reveal');
+    [...alive].forEach((pid) => H.send(pid, { t: 'live', k: 'win' }));
+    if (alive.size === 1) { TV.banner(`آخر واحد: ${P[[...alive][0]].name}! 🏆`, 2200, '#3DDC84'); AU.play('fanfare'); }
+    return { batches };
+  }
+};
+
+// ---------- نط ولا انزل ----------
+// things come running at you: a crate on the ground (jump) or a bar at head height (duck)
+const DK_PX = 250; // how fast obstacles travel, px/s (phone scale)
+const dkNext = (prm, t0, t1) => prm.obs.find((o) => o.t > t0 && o.t <= t1);
+const R_DUCK = {
+  id: 'duck', name: 'نط ولا انزل', live: true, maxRounds: 1, pickTime: 100, livePhase: 'نطّوا ونزلوا!',
+  line: 'أشياء جاية عليكم: برميل بيتدحرج عالأرض 🛢️ — نط فوقه ⬆، وخشبة جاية على راسك 🪵 — انزل تحتها ⬇. اللي بيغلط بيطلع! وبتيجي أسرع وأقرب لبعض. آخر واحد بيفوز',
+  demo() { return `<svg width="460" height="260" viewBox="0 0 460 260"><rect width="460" height="260" rx="20" fill="#BFE6FF"/><rect y="200" width="460" height="60" fill="#8BC34A"/><line x1="0" y1="200" x2="460" y2="200" stroke="#1A1433" stroke-width="5"/><g transform="translate(60 112)">${bean('#3A86FF', 'cap', 'happy', 70)}</g><circle cx="262" cy="176" r="24" fill="#B9773A" stroke="#1A1433" stroke-width="5"/><circle cx="262" cy="176" r="13" fill="none" stroke="#7A4A1E" stroke-width="3"/><path d="M238 176 h48 M262 152 v48" stroke="#7A4A1E" stroke-width="3"/><line x1="372" y1="0" x2="372" y2="120" stroke="#5B3A1E" stroke-width="4"/><line x1="418" y1="0" x2="418" y2="120" stroke="#5B3A1E" stroke-width="4"/><rect x="358" y="118" width="74" height="26" rx="13" fill="#8B5A2B" stroke="#1A1433" stroke-width="5"/><text x="262" y="138" font-size="26" text-anchor="middle">⬆</text><text x="395" y="176" font-size="26" text-anchor="middle">⬇</text></svg>`; },
+  complete: () => false, fallback() { return {}; }, bot() { return {}; }, board() {},
+  setup(al) { this.look = Object.fromEntries(al.map((p) => [p.pid, { c: p.color, a: p.acc }])); },
+  forPlayer(prm, pid) { return { ...prm, me: pid }; },
+  params() {
+    const r = mulberry((Math.random() * 1e9) | 0), obs = []; let t = 2.2, k = 0;
+    while (t < 95) { obs.push({ t: +t.toFixed(3), y: r() < 0.5 ? 'low' : 'high' }); k++; t += Math.max(0.78, 1.9 - k * 0.035) + r() * Math.max(0.15, 0.9 - k * 0.02); }
+    return { live: true, obs, look: this.look || {}, go: performance.now() + 4200, cap: 95 };
+  },
+  phone(el, prm, api) {
+    el.innerHTML = `<div class="ph-card" style="padding:8px;text-align:center;font-size:21px;font-weight:800"><span class="hd">استعد...</span></div>
+      <div class="dkbox" style="flex:1;min-height:0;display:flex;border-radius:22px;overflow:hidden;background:#BFE6FF"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="pbtn dkd" style="height:120px;font-size:34px;background:#3A86FF;color:#fff">انزل ⬇</button><button class="pbtn dkj" style="height:120px;font-size:34px;background:#FF5A5F;color:#fff">نط ⬆</button></div>`;
+    const box = $('.dkbox', el), hd = $('.hd', el), me = prm.me, W = 330, H = 300, PX = 70, GY = 240;
+    const { c } = fitCanvas(box, W, H), l = (prm.look || {})[me] || { c: api.me.color, a: api.me.acc };
+    const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(bean(l.c, l.a, 'happy', 100).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
+    let jumpAt = -1e9, duckAt = -1e9, state = 'play', lastT = (liveTv(api) - prm.go) / 1000;
+    const act = (k) => (e) => { e.preventDefault(); if (state !== 'play') return; const t = (liveTv(api) - prm.go) / 1000; if (t - Math.max(jumpAt, duckAt) < SPIN_J) return; if (k === 'j') jumpAt = t; else duckAt = t; api.live({ k, at: liveTv(api) }); AU.play(k === 'j' ? 'pop' : 'tick'); };
+    $('.dkj', el).addEventListener('pointerdown', act('j')); $('.dkd', el).addEventListener('pointerdown', act('d'));
+    api.onLive((m) => { if (m.k === 'out') { state = 'out'; hd.textContent = 'طلعت! 💫'; } else if (m.k === 'safe') { state = 'play'; hd.textContent = 'نجيت! كمّل'; } else if (m.k === 'win') { state = 'won'; hd.textContent = 'فزت! 🏆'; } });
+    const stop = rafLoop(() => {
+      const t = (liveTv(api) - prm.go) / 1000;
+      if (state === 'play' && t > 0) {
+        const o = dkNext(prm, lastT, t);
+        if (o) { const ok = o.y === 'low' ? t - jumpAt >= 0 && t - jumpAt <= SPIN_J + 0.05 : t - duckAt >= 0 && t - duckAt <= SPIN_J + 0.05; if (!ok) { state = 'hit'; api.live({ k: 'hit', at: liveTv(api) }); AU.play('bad'); hd.textContent = o.y === 'low' ? 'كان لازم تنط! 😵' : 'كان لازم تنزل! 😵'; } else AU.play('tick'); }
+      }
+      lastT = t;
+      if (state === 'play') hd.textContent = t < 0 ? `استعد... ${Math.ceil(-t)}` : '🛢️ نط ⬆ · 🪵 انزل ⬇';
+      // scene
+      c.fillStyle = '#BFE6FF'; c.fillRect(0, 0, W, H);
+      for (let k = 0; k < 3; k++) { const x = ((k * 140 - t * 30) % 420 + 420) % 420 - 60; c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.ellipse(x, 40 + k * 22, 36, 13, 0, 0, Math.PI * 2); c.fill(); }
+      c.fillStyle = '#8BC34A'; c.fillRect(0, GY, W, H - GY); c.fillStyle = 'rgba(0,0,0,.08)'; for (let x = -((t * DK_PX) % 40); x < W; x += 40) c.fillRect(x, GY + 14, 20, 6);
+      c.strokeStyle = INK; c.lineWidth = 4; c.beginPath(); c.moveTo(0, GY); c.lineTo(W, GY); c.stroke();
+      prm.obs.forEach((o) => {
+        const x = PX + (o.t - t) * DK_PX; if (x < -60 || x > W + 60) return;
+        if (o.y === 'low') {
+          // a barrel rolling along the ground — jump it
+          const rr = 22, a = -(t * DK_PX) / rr; c.save(); c.translate(x, GY - rr); c.rotate(a); c.beginPath(); c.arc(0, 0, rr, 0, Math.PI * 2); c.fillStyle = '#B9773A'; c.fill(); c.lineWidth = 4; c.strokeStyle = INK; c.stroke();
+          c.beginPath(); c.arc(0, 0, rr * 0.55, 0, Math.PI * 2); c.strokeStyle = '#7A4A1E'; c.lineWidth = 3; c.stroke(); c.beginPath(); c.moveTo(-rr, 0); c.lineTo(rr, 0); c.moveTo(0, -rr); c.lineTo(0, rr); c.stroke(); c.restore();
+        } else {
+          // a log swinging in at head height — duck under it
+          const y0 = GY - 76, sw = Math.sin(t * 6 + o.t) * 3; c.strokeStyle = '#5B3A1E'; c.lineWidth = 3; c.beginPath(); c.moveTo(x - 22, 0); c.lineTo(x - 22 + sw, y0); c.moveTo(x + 22, 0); c.lineTo(x + 22 + sw, y0); c.stroke();
+          c.fillStyle = '#8B5A2B'; rrect(c, x - 36 + sw, y0, 72, 24, 12); c.fill(); c.lineWidth = 4; c.strokeStyle = INK; c.stroke(); c.beginPath(); c.ellipse(x + 30 + sw, y0 + 12, 5, 9, 0, 0, Math.PI * 2); c.fillStyle = '#D9A066'; c.fill(); c.lineWidth = 2; c.stroke();
+        }
+      });
+      const ja = t - jumpAt, da = t - duckAt, up = ja >= 0 && ja <= SPIN_J ? Math.sin((ja / SPIN_J) * Math.PI) : 0;
+      const dn = da >= 0 && da <= SPIN_J ? Math.min(1, da / 0.07, (SPIN_J - da) / 0.1) : 0; // eased crouch
+      if (state !== 'out') { c.beginPath(); c.ellipse(PX, GY + 3, 22 - up * 8, 6, 0, 0, Math.PI * 2); c.fillStyle = 'rgba(0,0,0,.22)'; c.fill(); const h = 78 - 38 * dn; if (im.complete && im.naturalWidth) c.drawImage(im, PX - 30, GY - h - up * 80, 60, h); if (state === 'hit') { c.font = '800 30px sans-serif'; c.textAlign = 'center'; c.fillText('💥', PX + 26, GY - 80); } }
+    });
+    return stop;
+  },
+  async live(board, prm, al, H) {
+    const Wb = 760, n = al.length, lh = Math.min(66, 560 / n), size = lh * 0.92, PXb = 90, SPD = 330, P = Object.fromEntries(al.map((p) => [p.pid, p]));
+    board.innerHTML = `<div class="dkb" style="position:relative;width:${Wb}px;height:600px;overflow:hidden;border-radius:26px;background:#BFE6FF">${al.map((p, i) => `<div class="dklane" style="top:${20 + i * lh}px;height:${lh}px"><div class="dkg"></div></div>`).join('')}<div class="dkobs"></div>${al.map((p) => beanAt(p, size)).join('')}<div class="spcd"></div></div>`;
+    const tok = {}, alive = new Set(al.map((p) => p.pid)), obsEl = $('.dkobs', board), cd = $('.spcd', board);
+    al.forEach((p, i) => { tok[p.pid] = $(`.tok[data-pid="${p.pid}"]`, board); tok[p.pid].classList.add('phys'); setTok(tok[p.pid], PXb, 20 + (i + 1) * lh - 8 - size * 0.15, size); });
+    const anim = (pid, cls) => { const t = tok[pid]; if (!t) return; t.classList.remove('hop2', 'duck2'); void t.offsetWidth; t.classList.add(cls); };
+    const B = liveBatcher(alive, (b) => { b.forEach((pid) => { outFx(tok[pid], P[pid], size); H.send(pid, { t: 'live', k: 'out' }); dimMini(pid); }); AU.play('boom'); TV.banner(`طلع: ${b.map((pid) => P[pid].name).join('، ')}`, 1300, '#FF5A5F'); }, (b) => { b.forEach((pid) => H.send(pid, { t: 'live', k: 'safe' })); TV.banner('نجيتوا! كمّلوا 😅', 1200, '#FFD23F'); });
+    H.rv.onLive = (pid, m) => { if (!alive.has(pid)) return; if (m.k === 'j') anim(pid, 'hop2'); else if (m.k === 'd') anim(pid, 'duck2'); else if (m.k === 'hit') B.hit(pid); };
+    const rb = mulberry((Math.random() * 1e9) | 0); let last = 0;
+    return await new Promise((res) => {
+      const iv = setInterval(() => {
+        const t = (performance.now() - prm.go) / 1000;
+        cd.textContent = t < 0 ? Math.ceil(-t) : ''; cd.style.display = t < 0 ? '' : 'none';
+        // obstacles sweep across every lane at once
+        obsEl.innerHTML = prm.obs.filter((o) => { const x = PXb + (o.t - t) * SPD; return x > -60 && x < Wb + 60; }).map((o) => { const x = PXb + (o.t - t) * SPD; return al.map((p, i) => { const top = 20 + i * lh; return o.y === 'low' ? `<div class="dko low" style="left:${x - lh * 0.21}px;top:${top + lh * 0.52 - 6}px;width:${lh * 0.42}px;height:${lh * 0.42}px;transform:rotate(${(-t * 400) % 360}deg)"></div>` : `<div class="dko high" style="left:${x - lh * 0.42}px;top:${top + lh * 0.12}px;width:${lh * 0.84}px;height:${lh * 0.22}px"></div>`; }).join(''); }).join('');
+        if (t > 0) { const o = dkNext(prm, last, t); if (o) for (const pid of alive) { if (P[pid].bot) { if (rb() < clamp(0.985 - Math.max(0, t - 15) * 0.0045, 0.6, 0.985)) anim(pid, o.y === 'low' ? 'hop2' : 'duck2'); else B.hit(pid); } else if (!H.isOnline(pid)) B.hit(pid); } }
+        last = t; B.tick();
+        if (alive.size <= 1 || t > prm.cap) {
+          clearInterval(iv); H.rv.onLive = null; [...alive].forEach((pid) => H.send(pid, { t: 'live', k: 'win' }));
+          if (alive.size === 1) { TV.banner(`آخر واحد ضل: ${P[[...alive][0]].name}! 🏆`, 2400, '#3DDC84'); AU.play('fanfare'); }
+          setTimeout(() => res({ batches: B.batches }), 600);
+        }
+      }, 33);
+    });
+  }
+};
+
+// ---------- الضو الأحمر ----------
+const RL_LEN = 100, RL_SPEED = 13.5, RL_GRACE = 0.22;
+const rlPhase = (prm, t) => { const s = prm.ph; let i = s.length - 1; while (i > 0 && s[i].t > t) i--; return s[i]; };
+const dollSvg = (st, size = 150) => {
+  const back = st === 'g', turn = st === 'turn';
+  return `<svg width="${size}" height="${size * 1.4}" viewBox="0 0 100 140"><rect x="30" y="62" width="40" height="62" rx="16" fill="#FF9F1C" stroke="#1A1433" stroke-width="5"/><rect x="34" y="118" width="12" height="18" rx="5" fill="#FFD9A8" stroke="#1A1433" stroke-width="4"/><rect x="54" y="118" width="12" height="18" rx="5" fill="#FFD9A8" stroke="#1A1433" stroke-width="4"/>
+    <g style="transform-origin:50px 36px;transform:scaleX(${turn ? 0.35 : 1})"><circle cx="50" cy="36" r="27" fill="${back ? '#3B2A1A' : '#FFD9A8'}" stroke="#1A1433" stroke-width="5"/>${back ? '<path d="M28 30 q22 -26 44 0" fill="#3B2A1A"/>' : '<circle cx="40" cy="34" r="5" fill="#1A1433"/><circle cx="60" cy="34" r="5" fill="#1A1433"/><path d="M41 47 q9 6 18 0" fill="none" stroke="#1A1433" stroke-width="4" stroke-linecap="round"/><path d="M24 22 q26 -28 52 0" fill="none" stroke="#3B2A1A" stroke-width="10"/>'}</g>
+    ${st === 'r' ? '<circle cx="40" cy="34" r="9" fill="none" stroke="#FF3B3B" stroke-width="3"/><circle cx="60" cy="34" r="9" fill="none" stroke="#FF3B3B" stroke-width="3"/>' : ''}</svg>`;
+};
+const R_REDLIGHT = {
+  id: 'redlight', name: 'الضو الأحمر', live: true, maxRounds: 1, pickTime: 100, livePhase: '🟢 امشوا!',
+  line: 'اكبس مطوّل لتركض لخط النهاية — بس لما الدمية تلتفت 🔴 لازم تفلت فوراً! اللي بتشوفه بيتحرك بيطلع. اللي بيوصل بأمان، واللي ما بيوصل قبل ما يخلص الوقت بيطلع',
+  demo() { return `<div style="display:flex;align-items:center;gap:40px">${dollSvg('r', 160)}<div style="display:flex;flex-direction:column;gap:14px;font-size:34px;font-weight:800"><span>🟢 اركض</span><span>🔴 وقّف!</span></div></div>`; },
+  complete: () => false, fallback() { return {}; }, bot() { return {}; }, board() {},
+  // whoever crosses the line first scores higher than those after them
+  reset() { this.finOrder = []; },
+  score(pid) { const i = this.finOrder.indexOf(pid); return i < 0 ? 0 : 100 - i; },
+  label(pid) { const i = this.finOrder.indexOf(pid); return i < 0 ? '' : `وصل ${['الأول 🥇', 'الثاني 🥈', 'الثالث 🥉'][i] || 'رقم ' + ar(i + 1)}`; },
+  params() {
+    const r = mulberry((Math.random() * 1e9) | 0), ph = [{ t: 0, s: 'g' }]; let t = 2.6;
+    while (t < 80) { ph.push({ t: +t.toFixed(3), s: 'turn' }); t += 0.5; ph.push({ t: +t.toFixed(3), s: 'r' }); t += 1.6 + r() * 1.6; ph.push({ t: +t.toFixed(3), s: 'g' }); t += 1.1 + r() * 3.2; }
+    return { live: true, ph, go: performance.now() + 4200, cap: 55 };
+  },
+  phone(el, prm, api) {
+    el.innerHTML = `<div class="ph-card rlst" style="padding:10px;text-align:center;font-size:26px;font-weight:800"><span class="hd">استعد...</span></div>
+      <div class="ph-card" style="padding:10px 14px"><div class="rltrack"><div class="rlme"></div><div class="rlfin">🏁</div></div></div>
+      <div style="flex:1;display:flex;align-items:center;justify-content:center"><div class="rldoll"></div></div>
+      <button class="pbtn rlrun" style="height:130px;font-size:40px;background:#3DDC84">اركض 🏃 (امسك)</button>`;
+    const hd = $('.hd', el), stl = $('.rlst', el), me = $('.rlme', el), doll = $('.rldoll', el), btn = $('.rlrun', el);
+    me.innerHTML = bean(api.me.color, api.me.acc, 'normal', 34);
+    let hold = false, d = 0, state = 'play', lastSend = 0, prev = (liveTv(api) - prm.go) / 1000, lastSt = '';
+    holdBtn(btn, (x) => (hold = x));
+    api.onLive((m) => { if (m.k === 'out') { state = 'out'; hd.textContent = 'انمسكت! 👋'; btn.disabled = true; } else if (m.k === 'safe') { state = 'play'; hd.textContent = 'نجيت! كمّل'; btn.disabled = false; } else if (m.k === 'win') { if (state !== 'out') { state = 'won'; hd.textContent = 'نجيت! 🏆'; btn.disabled = true; } } });
+    const stop = rafLoop(() => {
+      const t = (liveTv(api) - prm.go) / 1000, dt = Math.max(0, Math.min(0.1, t - prev)); prev = t;
+      const P = t < 0 ? { s: 'wait' } : rlPhase(prm, t);
+      if (P.s !== lastSt) { lastSt = P.s; doll.innerHTML = dollSvg(P.s === 'wait' ? 'g' : P.s, 120); stl.style.background = P.s === 'r' ? '#FF5A5F' : P.s === 'turn' ? '#FFD23F' : '#3DDC84'; if (P.s === 'turn') AU.play('ding'); }
+      if (state === 'play') {
+        if (t < 0) hd.textContent = `استعد... ${Math.ceil(-t)}`;
+        else {
+          hd.textContent = P.s === 'r' ? '🔴 وقّف!' : P.s === 'turn' ? '⚠️ بتلتفت!' : '🟢 اركض!';
+          if (hold && P.s === 'r' && t - P.t > RL_GRACE) { state = 'caught'; hold = false; api.live({ k: 'caught' }); AU.play('bad'); hd.textContent = 'شافتك! 😱'; btn.disabled = true; }
+          else if (hold) { d = Math.min(RL_LEN, d + RL_SPEED * dt); if (d >= RL_LEN) { state = 'fin'; api.live({ k: 'fin' }); AU.play('fanfare'); hd.textContent = 'وصلت! 🎉'; btn.disabled = true; } }
+          if (t > prm.cap && state === 'play') { state = 'late'; btn.disabled = true; hd.textContent = 'خلص الوقت!'; }
+        }
+      }
+      if (performance.now() - lastSend > 220) { lastSend = performance.now(); api.live({ k: 'pos', d: Math.round(d * 10) / 10 }); }
+      me.style.left = `calc(${(d / RL_LEN) * 88}%)`;
+    });
+    return stop;
+  },
+  async live(board, prm, al, H) {
+    const W = 760, lanes = al.length, lh = Math.min(70, (560 - 20) / lanes), size = lh * 0.95;
+    board.innerHTML = `<div class="rlb" style="position:relative;width:${W}px;height:600px"><div class="rldollb"></div><div class="rlsig"></div><div class="rlfinl"></div>${al.map((p, i) => `<div class="rllane" style="top:${30 + i * lh}px;height:${lh - 4}px"></div>`).join('')}${al.map((p) => beanAt(p, size)).join('')}<div class="spcd"></div></div>`;
+    const tok = {}, pos = {}, alive = new Set(al.map((p) => p.pid)), fin = new Set(), P = Object.fromEntries(al.map((p) => [p.pid, p]));
+    const X0 = 40, X1 = W - 190, xOf = (d) => X0 + (X1 - X0) * (d / RL_LEN);
+    al.forEach((p, i) => { tok[p.pid] = $(`.tok[data-pid="${p.pid}"]`, board); tok[p.pid].classList.add('phys'); pos[p.pid] = 0; setTok(tok[p.pid], xOf(0) + size / 2, 30 + i * lh + lh - 6, size); });
+    const dl = $('.rldollb', board), sig = $('.rlsig', board), cd = $('.spcd', board);
+    const unfinished = () => new Set([...alive].filter((pid) => !fin.has(pid)));
+    const finTag = (pid) => { const n = this.finOrder.length; tok[pid].insertAdjacentHTML('beforeend', `<div class="rtl">${['🥇', '🥈', '🥉'][n - 1] || ar(n)}</div>`); };
+    const B = liveBatcher(alive, (b) => { b.forEach((pid) => { outFx(tok[pid], P[pid], size); H.send(pid, { t: 'live', k: 'out' }); dimMini(pid); }); AU.play('boom'); TV.banner(`انمسك: ${b.map((pid) => P[pid].name).join('، ')}`, 1300, '#FF5A5F'); }, (b) => { b.forEach((pid) => H.send(pid, { t: 'live', k: 'safe' })); TV.banner('نجيتوا هالمرة 😅', 1100, '#FFD23F'); }, () => (fin.size ? new Set([...alive, '__']) : unfinished()));
+    H.rv.onLive = (pid, m) => { if (!alive.has(pid) || fin.has(pid)) return; if (m.k === 'pos') pos[pid] = Math.max(pos[pid], m.d); else if (m.k === 'caught') B.hit(pid); else if (m.k === 'fin') { pos[pid] = RL_LEN; if (!fin.has(pid)) { fin.add(pid); this.finOrder.push(pid); finTag(pid); } AU.play('coin'); } };
+    const rb = mulberry((Math.random() * 1e9) | 0), bot = {}; al.forEach((p) => { if (p.bot) bot[p.pid] = { hold: true, react: 0 }; });
+    let lastS = '', prevT = 0;
+    return await new Promise((res) => {
+      const iv = setInterval(() => {
+        const t = (performance.now() - prm.go) / 1000, dt = Math.max(0, Math.min(0.1, t - prevT)); prevT = t;
+        cd.textContent = t < 0 ? Math.ceil(-t) : ''; cd.style.display = t < 0 ? '' : 'none';
+        const Ph = t < 0 ? { s: 'g', t: 0 } : rlPhase(prm, t);
+        if (Ph.s !== lastS) { lastS = Ph.s; dl.innerHTML = dollSvg(Ph.s, 150); sig.className = 'rlsig ' + Ph.s; sig.textContent = Ph.s === 'r' ? '🔴 وقّفوا!' : Ph.s === 'turn' ? '⚠️' : '🟢 امشوا!'; H.phase(Ph.s === 'r' ? '🔴 وقّفوا!' : '🟢 امشوا!'); if (Ph.s === 'turn') { AU.play('ding'); al.forEach((p) => { if (bot[p.pid]) bot[p.pid].react = Ph.t + 0.15 + rb() * 0.55 + (rb() < 0.1 ? 0.5 : 0); }); } if (Ph.s === 'g') al.forEach((p) => { if (bot[p.pid]) bot[p.pid].go = t + 0.1 + rb() * 0.4; }); }
+        if (t > 0) al.forEach((p) => {
+          const b = bot[p.pid]; if (!b || !alive.has(p.pid) || fin.has(p.pid)) return;
+          const holding = (Ph.s === 'g' && t > (b.go || 0)) || (Ph.s !== 'g' && t < b.react);
+          if (holding && Ph.s === 'r' && t - Ph.t > RL_GRACE) { B.hit(p.pid); b.go = 1e9; return; }
+          if (holding) { pos[p.pid] = Math.min(RL_LEN, pos[p.pid] + RL_SPEED * 0.92 * dt); if (pos[p.pid] >= RL_LEN && !fin.has(p.pid)) { fin.add(p.pid); this.finOrder.push(p.pid); finTag(p.pid); } }
+        });
+        al.forEach((p, i) => { if (alive.has(p.pid)) tok[p.pid].style.left = xOf(pos[p.pid]) - size / 2 + 'px'; if (!H.isOnline(p.pid) && !p.bot && alive.has(p.pid) && !fin.has(p.pid) && t > 5) B.hit(p.pid); });
+        B.tick();
+        const left = [...alive].filter((pid) => !fin.has(pid));
+        if (!left.length || alive.size <= 1 || t > prm.cap + 0.5) {
+          clearInterval(iv); H.rv.onLive = null;
+          // out of time: whoever didn't make it is out (if nobody made it, the one furthest along survives)
+          let late = left.filter((pid) => alive.has(pid));
+          if (late.length && !fin.size) { late.sort((a, b) => pos[b] - pos[a]); late = late.slice(1); }
+          if (late.length) { late.forEach((pid) => { alive.delete(pid); outFx(tok[pid], P[pid], size); H.send(pid, { t: 'live', k: 'out' }); dimMini(pid); }); B.batches.push(late); TV.banner('خلص الوقت!', 1400, '#FF5A5F'); }
+          [...alive].forEach((pid) => H.send(pid, { t: 'live', k: 'win' }));
+          AU.play('fanfare'); setTimeout(() => res({ batches: B.batches }), 1600);
+        }
+      }, 33);
+    });
+  }
+};
+
+// ---------- سومو عالجليد (لحظي) ----------
+const SM = { S: 600, R0: 286, RMIN: 80, SHRINK: 3.6, T0: 12, PR: 24, ACC: 520, FR: 0.9, VMAX: 300, DASH: 300, DCD: 1.8, DT: 0.35, HEAVY: 4 };
+const R_SUMO_LIVE = {
+  id: 'sumo', name: 'سومو عالجليد', live: true, maxRounds: 1, pickTime: 140, livePhase: 'ادفشوا! 💥',
+  line: 'الكل على دائرة جليد بنفس الوقت! تحرّك بالأسهم واكبس «دفشة 💥» لتندفع وتخبط الناس — الجليد بيزحلق، واللي بيطلع برا الدائرة بيوقع. الدائرة بتصغر كل شوي، وآخر واحد بيفوز',
+  demo() { return R_SUMO.demo(); },
+  complete: () => false, fallback() { return {}; }, bot() { return {}; }, board() {},
+  setup(al) { this.look = Object.fromEntries(al.map((p) => [p.pid, { c: p.color, a: p.acc }])); },
+  params() { return { live: true, look: this.look || {}, go: performance.now() + 4200, cap: 130 }; },
+  forPlayer(prm, pid) { return { ...prm, me: pid }; },
+  phone(el, prm, api) {
+    el.innerHTML = `<div class="ph-card" style="padding:8px;text-align:center;font-size:21px;font-weight:800"><span class="hd">استعد...</span></div>
+      <div class="smbox" style="flex:1;min-height:0;display:flex"></div>
+      <div class="smctl"><div class="smstick"><div class="smknob"></div></div><button class="pbtn smdash">دفشة<br>💥</button></div>`;
+    const box = $('.smbox', el), hd = $('.hd', el), dash = $('.smdash', el);
+    const { c } = fitCanvas(box, 300, 300);
+    // a thumb-stick like a game controller: drag anywhere in the pad, the further from the middle the harder you push
+    const stick = $('.smstick', el), knob = $('.smknob', el); let jx = 0, jy = 0, sid = null;
+    let state = 'play', view = null, lastIn = '', lastSend = 0, dashUntil = 0;
+    const send = (force, dsh) => { const x = Math.round(jx * 20) / 20, y = Math.round(jy * 20) / 20, k = x + ',' + y; if (!force && !dsh && k === lastIn && performance.now() - lastSend < 250) return; if (!force && !dsh && performance.now() - lastSend < 70) return; lastIn = k; lastSend = performance.now(); api.live({ k: 'in', x, y, dash: !!dsh }); };
+    const setStick = (e) => { const r = stick.getBoundingClientRect(), R = r.width / 2, dx = e.clientX - (r.left + R), dy = e.clientY - (r.top + R), d = Math.hypot(dx, dy), m = Math.min(1, d / (R * 0.75)); jx = d ? (dx / d) * m : 0; jy = d ? (dy / d) * m : 0; knob.style.transform = `translate(${jx * R * 0.55}px, ${jy * R * 0.55}px)`; send(false); };
+    stick.addEventListener('pointerdown', (e) => { e.preventDefault(); sid = e.pointerId; try { stick.setPointerCapture(sid); } catch (er) {} stick.classList.add('on'); setStick(e); });
+    stick.addEventListener('pointermove', (e) => { if (e.pointerId === sid) setStick(e); });
+    const rel = (e) => { if (e.pointerId !== sid) return; sid = null; jx = jy = 0; knob.style.transform = ''; stick.classList.remove('on'); send(true); };
+    stick.addEventListener('pointerup', rel); stick.addEventListener('pointercancel', rel);
+    const img = {}; Object.entries(prm.look || {}).forEach(([pid, l]) => { const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(bean(l.c, l.a, 'normal', 100).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')); img[pid] = im; });
+    dash.addEventListener('pointerdown', (e) => { e.preventDefault(); if (state !== 'play' || performance.now() < dashUntil) return; dashUntil = performance.now() + SM.DCD * 1000; send(true, true); AU.play('whoosh'); dash.classList.add('cool'); setTimeout(() => dash.classList.remove('cool'), SM.DCD * 1000); });
+    let prevV = null, viewAt = 0;
+    api.onLive((m) => { if (m.k === 'pos') { prevV = view; view = m; viewAt = performance.now(); } else if (m.k === 'out') { state = 'out'; hd.textContent = 'وقعت بالمي! 🌊'; } else if (m.k === 'safe') { state = 'play'; hd.textContent = 'نجيت! كمّل'; } else if (m.k === 'win') { state = 'won'; hd.textContent = 'فزت! 🏆'; } });
+    const stop = rafLoop(() => {
+      const t = (liveTv(api) - prm.go) / 1000;
+      if (state === 'play') { hd.textContent = t < 0 ? `استعد... ${Math.ceil(-t)}` : 'ادفشهم برا! 💥'; send(false); }
+      c.clearRect(0, 0, 300, 300); const k = 300 / SM.S;
+      c.fillStyle = '#2F86D0'; c.fillRect(0, 0, 300, 300);
+      const R = view ? view.R : SM.R0; c.beginPath(); c.arc(150, 150, R * k, 0, Math.PI * 2); c.fillStyle = '#E6F7FF'; c.fill(); c.lineWidth = 4; c.strokeStyle = INK; c.stroke();
+      const u = prevV ? Math.min(1, (performance.now() - viewAt) / 90) : 1;
+      if (view) Object.entries(view.p).forEach(([pid, [x1, y1, col]]) => { const q = prevV && prevV.p[pid], x = q ? q[0] + (x1 - q[0]) * u : x1, y = q ? q[1] + (y1 - q[1]) * u : y1; const mine = pid === prm.me, s2 = (mine ? 66 : 54) * k, im = img[pid]; c.beginPath(); c.ellipse(x * k, y * k + 2, s2 * 0.42, s2 * 0.16, 0, 0, Math.PI * 2); c.fillStyle = mine ? 'rgba(255,210,63,.9)' : 'rgba(0,0,0,.18)'; c.fill(); if (im && im.complete && im.naturalWidth) c.drawImage(im, x * k - s2 / 2, y * k - s2 * 1.15, s2, s2 * 1.3); else { c.beginPath(); c.arc(x * k, y * k - 10, 10, 0, Math.PI * 2); c.fillStyle = col; c.fill(); } if (mine) { c.font = '800 14px sans-serif'; c.fillStyle = INK; c.textAlign = 'center'; c.fillText('إنت', x * k, y * k - s2 * 1.2); } });
+    });
+    return stop;
+  },
+  async live(board, prm, al, H) {
+    const S = SM.S, size = 62, P = Object.fromEntries(al.map((p) => [p.pid, p])), alive = new Set(al.map((p) => p.pid));
+    board.innerHTML = `<div class="smb" style="position:relative;width:${S}px;height:${S}px"><svg width="${S}" height="${S}" style="position:absolute;inset:0"><rect width="${S}" height="${S}" rx="40" fill="#2F86D0"/><circle class="smice" cx="${S / 2}" cy="${S / 2}" r="${SM.R0}" fill="#E6F7FF" stroke="#1A1433" stroke-width="7"/><circle class="smring" cx="${S / 2}" cy="${S / 2}" r="${SM.R0 - 30}" fill="none" stroke="rgba(58,134,255,.25)" stroke-width="4" stroke-dasharray="12 10"/></svg>${al.map((p) => beanAt(p, size)).join('')}<div class="spcd"></div></div>`;
+    const ice = $('.smice', board), ring = $('.smring', board), cd = $('.spcd', board), st = {}, tok = {};
+    al.forEach((p, i) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / al.length; st[p.pid] = { x: S / 2 + Math.cos(a) * 150, y: S / 2 + Math.sin(a) * 150, vx: 0, vy: 0, ix: 0, iy: 0, dash: false, cd: 0, dt: 0 }; tok[p.pid] = $(`.tok[data-pid="${p.pid}"]`, board); tok[p.pid].classList.add('phys'); tok[p.pid].style.left = '0px'; tok[p.pid].style.top = '0px'; });
+    const B = liveBatcher(alive, (b) => { b.forEach((pid) => { outFx(tok[pid], P[pid], size); H.send(pid, { t: 'live', k: 'out' }); dimMini(pid); }); AU.play('puff'); TV.banner(`وقع: ${b.map((pid) => P[pid].name).join('، ')} 🌊`, 1300, '#3A86FF'); }, (b) => { b.forEach((pid) => { const s = st[pid]; const a = Math.random() * 6.28; s.x = S / 2 + Math.cos(a) * 40; s.y = S / 2 + Math.sin(a) * 40; s.vx = s.vy = 0; H.send(pid, { t: 'live', k: 'safe' }); }); TV.banner('وقعتوا مع بعض — رجعوا! 😅', 1300, '#FFD23F'); });
+    H.rv.onLive = (pid, m) => { const s = st[pid]; if (!s || !alive.has(pid) || m.k !== 'in') return; s.ix = clamp(+m.x || 0, -1, 1); s.iy = clamp(+m.y || 0, -1, 1); if (m.dash) s.dash = true; };
+    const rb = mulberry((Math.random() * 1e9) | 0);
+    let last = performance.now(), lastPos = 0;
+    return await new Promise((res) => {
+      const iv = setInterval(() => {
+        const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now; const t = (now - prm.go) / 1000;
+        cd.textContent = t < 0 ? Math.ceil(-t) : ''; cd.style.display = t < 0 ? '' : 'none';
+        const R = t < SM.T0 ? SM.R0 : Math.max(SM.RMIN, SM.R0 - (t - SM.T0) * SM.SHRINK);
+        ice.setAttribute('r', R); ring.setAttribute('r', Math.max(10, R - 30));
+        const ids = [...alive];
+        if (t > 0) {
+          // bots: chase the nearest rival, stay off the edge, dash when close
+          ids.forEach((pid) => { if (!P[pid].bot) return; const s = st[pid]; const dc = Math.hypot(s.x - S / 2, s.y - S / 2); let tx, ty; if (dc > R * 0.72) { tx = S / 2; ty = S / 2; } else { let best = null, bd = 1e9; ids.forEach((o) => { if (o === pid) return; const d = Math.hypot(st[o].x - s.x, st[o].y - s.y); if (d < bd) { bd = d; best = o; } }); if (best) { tx = st[best].x; ty = st[best].y; if (bd < 95 && s.cd <= 0 && rb() < 0.04) s.dash = true; } else { tx = S / 2; ty = S / 2; } } const dx = tx - s.x, dy = ty - s.y, d = Math.hypot(dx, dy) || 1; s.ix = dx / d + (rb() - 0.5) * 0.6; s.iy = dy / d + (rb() - 0.5) * 0.6; });
+          ids.forEach((pid) => {
+            const s = st[pid]; let ix = s.ix, iy = s.iy; const n = Math.hypot(ix, iy); if (n > 1) { ix /= n; iy /= n; }
+            s.vx += ix * SM.ACC * dt; s.vy += iy * SM.ACC * dt;
+            s.cd = Math.max(0, s.cd - dt);
+            if (s.dash && s.cd <= 0) { const dn = Math.hypot(ix, iy) > 0.1 ? [ix, iy] : Math.hypot(s.vx, s.vy) > 5 ? [s.vx / Math.hypot(s.vx, s.vy), s.vy / Math.hypot(s.vx, s.vy)] : [0, 0]; const m = Math.hypot(...dn) || 1; s.vx += (dn[0] / m) * SM.DASH; s.vy += (dn[1] / m) * SM.DASH; s.cd = SM.DCD; s.dt = SM.DT; tok[pid].classList.remove('dashfx'); void tok[pid].offsetWidth; tok[pid].classList.add('dashfx'); }
+            s.dash = false; s.dt = Math.max(0, s.dt - dt);
+            // a dash is short: once it's over you brake hard, so you don't sail off the ice on your own
+            const f = Math.max(0, 1 - (s.dt > 0 ? SM.FR : s.cd > SM.DCD - SM.DT - 0.35 ? SM.FR * 4 : SM.FR) * dt); s.vx *= f; s.vy *= f;
+            const sp = Math.hypot(s.vx, s.vy), cap = SM.VMAX + (s.dt > 0 ? SM.DASH : 0); if (sp > cap) { s.vx *= cap / sp; s.vy *= cap / sp; }
+            s.x += s.vx * dt; s.y += s.vy * dt;
+          });
+          // bumps
+          for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
+            const a = st[ids[i]], b = st[ids[j]], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.01, min = SM.PR * 2;
+            if (d < min) {
+              // whoever is mid-dash is heavy: the other one takes the hit and goes flying
+              const ma = a.dt > 0 ? SM.HEAVY : 1, mb = b.dt > 0 ? SM.HEAVY : 1, nx = dx / d, ny = dy / d, ov = min - d;
+              a.x -= nx * ov * (mb / (ma + mb)); a.y -= ny * ov * (mb / (ma + mb)); b.x += nx * ov * (ma / (ma + mb)); b.y += ny * ov * (ma / (ma + mb));
+              const rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+              if (rv < 0) { const e = 1.35, j2 = (-(1 + e) * rv) / (1 / ma + 1 / mb); a.vx -= (j2 / ma) * nx; a.vy -= (j2 / ma) * ny; b.vx += (j2 / mb) * nx; b.vy += (j2 / mb) * ny; if (a.dt > 0) a.dt = 0; if (b.dt > 0) b.dt = 0; if (-rv > 110) { AU.play(ma > 1 || mb > 1 ? 'slam' : 'tom'); } }
+            }
+          }
+          ids.forEach((pid) => { const s = st[pid]; if (Math.hypot(s.x - S / 2, s.y - S / 2) > R + 4) B.hit(pid); if (!P[pid].bot && !H.isOnline(pid) && t > 6) B.hit(pid); });
+        }
+        ids.forEach((pid) => { const s = st[pid]; tok[pid].style.transform = `translate(${(s.x - size / 2).toFixed(1)}px, ${(s.y - size * 0.85).toFixed(1)}px)`; });
+        B.tick();
+        if (now - lastPos > 90) { lastPos = now; const p = {}; [...alive].forEach((pid) => (p[pid] = [Math.round(st[pid].x), Math.round(st[pid].y), P[pid].color])); al.forEach((x) => { if (!x.bot) H.send(x.pid, { t: 'live', k: 'pos', p, R: Math.round(R) }); }); }
+        if (alive.size <= 1 || t > prm.cap) {
+          clearInterval(iv); H.rv.onLive = null; [...alive].forEach((pid) => H.send(pid, { t: 'live', k: 'win' }));
+          if (alive.size === 1) { TV.banner(`ملك الحلبة: ${P[[...alive][0]].name}! 🏆`, 2400, '#3DDC84'); AU.play('fanfare'); }
+          setTimeout(() => res({ batches: B.batches }), 800);
+        }
+      }, 33);
+    });
+  }
+};
+
+// the live sumo replaces the turn-based one
+{ const i = REVEALS.indexOf(R_SUMO); if (i >= 0) REVEALS.splice(i, 1); }
+REVEALS.push(R_MUSIC, R_DUCK, R_REDLIGHT, R_SUMO_LIVE);
+
+// which games this build plays: everything, the regular set, or one of the trial batches
+const NEW_SETS = {
+  new: { g: ['hoop', 'tf', 'shadow', 'sort', 'balance', 'mirror', 'thief'], r: ['tiles', 'sumo', 'spin'] },
+  new2: { g: ['word', 'wheel', 'puck', 'slap', 'goal', 'darts'], r: ['music', 'duck', 'redlight', 'sumo'] }
+};
 (() => {
-  const set = typeof GAME_SET === 'undefined' ? 'all' : GAME_SET; if (set === 'all') return;
-  const keep = (list, ids) => list.splice(0, list.length, ...list.filter((x) => (set === 'new') === ids.includes(x.id)));
-  keep(GAMES, NEW_GAMES); keep(REVEALS, NEW_REVEALS);
+  const set = typeof GAME_SET === 'undefined' ? 'all' : GAME_SET, S = NEW_SETS[set]; if (!S) return;
+  GAMES.splice(0, GAMES.length, ...GAMES.filter((x) => S.g.includes(x.id))); REVEALS.splice(0, REVEALS.length, ...REVEALS.filter((x) => S.r.includes(x.id)));
 })();
 
 // ================= HOST (big screen) =================
@@ -5544,6 +6348,12 @@ const PhoneProto = {
     b.onclick = () => { if (b.classList.contains('done')) return; b.classList.add('done'); b.textContent = 'بلّشنا ✓'; this.net.send({ t: 'ready' }); AU.play('click'); };
     h.appendChild(b);
   },
+  // a clear «you're done» over the game, so nobody keeps tapping thinking it's still on
+  doneOverlay() {
+    const b = this.body(); if (!b || b.querySelector('.doneov')) return;
+    const o = document.createElement('div'); o.className = 'doneov'; o.innerHTML = '<div class="dk">✓</div><div class="dt">خلصت!</div><div class="ds">استنى الباقي يخلصوا 👀</div>';
+    b.appendChild(o); AU.play('ding');
+  },
   countdown() {
     this.readyBtn(false);
     const b = this.body();
@@ -5579,7 +6389,7 @@ const PhoneProto = {
       const api = {
         practice, me: this.me,
         now: () => performance.now() - t0,
-        finish: () => { if (run.doneT === null) { run.doneT = api.now(); if (!practice) { this.sendResult(true); if (run.at != null) (this.finished = this.finished || new Set()).add(run.at); } } },
+        finish: () => { if (run.doneT === null) { run.doneT = api.now(); if (!practice) { this.sendResult(true); if (run.at != null) (this.finished = this.finished || new Set()).add(run.at); setTimeout(() => this.doneOverlay(), 700); } } },
         prog: (v) => { if (!practice) this.net.send({ t: 'prog', gid: m.gid, v }); }
       };
       try { this.inst = g.phone(host, m.data, api); } catch (e) { console.error(e); this.inst = null; }
